@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Referral Management System</title>
+
+  <!-- Google Fonts: Battambang (Khmer OS Battambang fallback) & Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="text-center bg-white p-4 rounded-4 shadow">
+      <div class="spinner-border text-primary mb-2" role="status"></div>
+      <div class="small fw-medium text-muted">Syncing...</div>
+    </div>
+  </div>
+
+  <div class="app-wrapper">
+    <!-- Responsive Sidebar (Fixed on lg+, Offcanvas on <lg) -->
+    <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
+      <div class="sidebar-brand d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2 overflow-hidden">
+          <span class="sidebar-brand-icon" id="sidebarBrandIcon">
+            <i id="sidebarLogoDefaultIcon" class="bi bi-hospital"></i>
+            <img id="sidebarLogoImg" class="d-none" alt="Logo" />
+          </span>
+          <div class="text-truncate">
+            <div class="fw-bold text-white lh-sm text-truncate" id="appSidebarLabel" data-i18n="appShortTitle">ការបញ្ជូនជំងឺ</div>
+            <small id="sidebarSubtitle" class="text-white-50" style="font-size: 0.72rem;">Referral System v2.0</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Close"></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-link active" data-view="dashboard">
+          <i class="bi bi-speedometer2 fs-5"></i>
+          <span data-i18n="navDashboard">ផ្ទាំងគ្រប់គ្រង</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="referrals">
+          <i class="bi bi-clipboard2-pulse fs-5"></i>
+          <span data-i18n="navReferrals">បញ្ជីបញ្ជូនជំងឺ</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="report-incoming">
+          <i class="bi bi-file-earmark-bar-graph fs-5"></i>
+          <span data-i18n="navIncomingReport">របាយការណ៍បញ្ជូនចូល</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="report-outgoing">
+          <i class="bi bi-file-earmark-arrow-up fs-5"></i>
+          <span data-i18n="navOutgoingReport">របាយការណ៍បញ្ជូនចេញ</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="lists">
+          <i class="bi bi-list-ul fs-5"></i>
+          <span data-i18n="navLists">គ្រប់គ្រងបញ្ជី</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="users">
+          <i class="bi bi-shield-lock fs-5"></i>
+          <span data-i18n="navUsers">អ្នកប្រើប្រាស់ និងតួនាទី</span>
+        </button>
+
+        <hr class="border-secondary opacity-25 my-3" />
+
+        <button type="button" id="navSettingsBtn" class="sidebar-link" data-bs-toggle="modal" data-bs-target="#settingsModal">
+          <i class="bi bi-table fs-5"></i>
+          <span data-i18n="navSettings">ការកំណត់ Google Sheet</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-2 pb-2 border-bottom border-secondary border-opacity-25">
+          <div class="d-flex align-items-center gap-2 overflow-hidden">
+            <i class="bi bi-person-circle fs-5 text-info flex-shrink-0"></i>
+            <div class="text-truncate lh-sm">
+              <div class="fw-semibold text-white text-truncate" id="sidebarUserName">-</div>
+              <small class="text-white-50 text-truncate d-block" id="sidebarUserRole">-</small>
+            </div>
+          </div>
+          <button type="button" id="btnLogout" class="btn btn-outline-light btn-sm py-1 px-2 d-none" title="Logout">
+            <i class="bi bi-box-arrow-right"></i>
+          </button>
+        </div>
+        <div class="d-flex align-items-center gap-2 text-white-50">
+          <i id="sidebarConnDot" class="bi bi-circle-fill text-warning" style="font-size: 0.55rem;"></i>
+          <span id="sidebarConnText" class="text-truncate" data-i18n="modeDemo">របៀបសាកល្បង (Local)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <!-- Topbar -->
+      <header class="topbar d-flex align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div>
+            <h1 class="h6 fw-bold mb-0" id="topbarTitle" data-i18n="navDashboard">ផ្ទាំងគ្រប់គ្រង</h1>
+            <small class="text-muted d-none d-md-inline" data-i18n="appSubtitle">គ្រប់គ្រងទិន្នន័យបញ្ជូនអ្នកជំងឺចូល និងបញ្ជូនចេញ</small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <!-- Language Switcher -->
+          <div class="btn-group btn-group-sm" role="group" aria-label="Language Switcher">
+            <button type="button" id="btnLangKm" class="btn btn-primary fw-semibold" onclick="App.setLanguage('km')">ខ្មែរ</button>
+            <button type="button" id="btnLangEn" class="btn btn-outline-primary fw-semibold" onclick="App.setLanguage('en')">EN</button>
+          </div>
+
+          <button type="button" id="btnTopbarAddNew" class="btn btn-primary btn-sm fw-semibold px-3 py-2" onclick="App.openAddModal()">
+            <i class="bi bi-plus-lg me-1"></i>
+            <span class="d-none d-sm-inline" data-i18n="btnAddNew">បញ្ចូលកំណត់ត្រាថ្មី</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Content Container -->
+      <main class="container-fluid p-3 p-lg-4 flex-grow-1">
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="app-view">
+          <!-- KPI Stats -->
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+              <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                  <div class="stat-icon bg-primary-subtle text-primary">
+                    <i class="bi bi-people-fill"></i>
+                  </div>
+                  <div>
+                    <div class="text-muted small" data-i18n="statTotal">ករណីបញ្ជូនសរុប</div>
+                    <div class="fs-4 fw-bold" id="statTotal">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+              <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                  <div class="stat-icon bg-info-subtle text-info-emphasis">
+                    <i class="bi bi-arrow-down-left-circle-fill"></i>
+                  </div>
+                  <div>
+                    <div class="text-muted small" data-i18n="statFeedback">ព័ត៌មានត្រលប់ (បញ្ជូនចូល)</div>
+                    <div class="fs-4 fw-bold" id="statFeedback">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+              <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                  <div class="stat-icon bg-warning-subtle text-warning-emphasis">
+                    <i class="bi bi-arrow-up-right-circle-fill"></i>
+                  </div>
+                  <div>
+                    <div class="text-muted small" data-i18n="statOutgoing">បញ្ជូនចេញ</div>
+                    <div class="fs-4 fw-bold" id="statOutgoing">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+              <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                  <div class="stat-icon bg-success-subtle text-success">
+                    <i class="bi bi-calendar-check-fill"></i>
+                  </div>
+                  <div>
+                    <div class="text-muted small" data-i18n="statToday">ករណីថ្ងៃនេះ</div>
+                    <div class="fs-4 fw-bold" id="statToday">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Breakdown + Recent Table -->
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="card main-card h-100">
+                <div class="card-header bg-white border-0 pt-3 pb-0">
+                  <h6 class="fw-bold mb-0" data-i18n="dashODBreakdown">សង្ខេបតាមស្រុកប្រតិបត្តិ (ព័ត៌មានត្រលប់)</h6>
+                </div>
+                <div class="card-body" id="odBreakdownBody">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-8">
+              <div class="card main-card h-100">
+                <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between align-items-center">
+                  <h6 class="fw-bold mb-0" data-i18n="dashRecentReferrals">កំណត់ត្រាថ្មីៗបំផុត</h6>
+                  <button type="button" class="btn btn-sm btn-link text-decoration-none fw-semibold" onclick="App.switchView('referrals')">
+                    <span data-i18n="dashViewAll">មើលទាំងអស់</span> <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                      <thead>
+                        <tr>
+                          <th class="ps-3" data-i18n="thId">លេខកូដ</th>
+                          <th data-i18n="thPatient">អ្នកជំងឺ</th>
+                          <th data-i18n="thType">ប្រភេទបញ្ជូន</th>
+                          <th data-i18n="thSourceDest">ប្រភព / គោលដៅ</th>
+                          <th data-i18n="thDates">កាលបរិច្ឆេទ</th>
+                          <th class="text-end pe-3" data-i18n="thActions">សកម្មភាព</th>
+                        </tr>
+                      </thead>
+                      <tbody id="recentTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: REFERRAL RECORDS -->
+        <section id="view-referrals" class="app-view d-none">
+          <!-- Filters Card -->
+          <div class="card main-card mb-4">
+            <div class="card-body">
+              <div class="row g-2 align-items-center">
+                <div class="col-12 col-md-6 col-lg-3">
+                  <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" id="searchInput" class="form-control" data-i18n-placeholder="searchPlaceholder" placeholder="ស្វែងរក..." />
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2">
+                  <select id="filterDepartment" class="form-select">
+                    <option value="" data-i18n="filterAllDepts">គ្រប់ផ្នែក</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2">
+                  <select id="filterType" class="form-select">
+                    <option value="" data-i18n="filterAllTypes">គ្រប់ប្រភេទបញ្ជូន</option>
+                    <option value="feedback" data-i18n="optFeedback">ព័ត៌មានត្រលប់ (បញ្ជូនចូលពីក្រៅ)</option>
+                    <option value="outgoing" data-i18n="optOutgoing">បញ្ជូនចេញ</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-6 col-lg-2">
+                  <select id="filterOD" class="form-select">
+                    <option value="" data-i18n="filterAllODs">គ្រប់ស្រុកប្រតិបត្តិ</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-6 col-lg-3">
+                  <select id="filterFacility" class="form-select">
+                    <option value="" data-i18n="filterAllFacilities">គ្រប់មូលដ្ឋានសុខាភិបាល</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center gap-2 mt-3 pt-3 border-top flex-wrap">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <div class="btn-group btn-group-sm" role="group" id="quickDateGroup" aria-label="Quick Date Filter">
+                    <button type="button" class="btn btn-outline-primary active" data-quick-date="all" data-i18n="quickDateAll">ទាំងអស់</button>
+                    <button type="button" class="btn btn-outline-primary" data-quick-date="today" data-i18n="quickDateToday">ថ្ងៃនេះ</button>
+                    <button type="button" class="btn btn-outline-primary" data-quick-date="month" data-i18n="quickDateMonth">ខែនេះ</button>
+                    <button type="button" class="btn btn-outline-primary" data-quick-date="year" data-i18n="quickDateYear">ឆ្នាំនេះ</button>
+                  </div>
+
+                  <div class="input-group input-group-sm w-auto">
+                    <span class="input-group-text bg-light text-muted" data-i18n="filterDateFrom">ចាប់ពីថ្ងៃ</span>
+                    <input type="date" id="filterDateFrom" class="form-control" />
+                  </div>
+
+                  <div class="input-group input-group-sm w-auto">
+                    <span class="input-group-text bg-light text-muted" data-i18n="filterDateTo">ដល់ថ្ងៃ</span>
+                    <input type="date" id="filterDateTo" class="form-control" />
+                  </div>
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap">
+                  <button type="button" id="btnExportCsv" class="btn btn-outline-success btn-sm" onclick="App.exportToCSV()">
+                    <i class="bi bi-file-earmark-spreadsheet me-1"></i><span data-i18n="btnExportCsv">ទាញយក CSV</span>
+                  </button>
+                  <button type="button" class="btn btn-outline-primary btn-sm" onclick="App.loadRecords()">
+                    <i class="bi bi-arrow-clockwise me-1"></i><span data-i18n="btnRefresh">ផ្ទុកឡើងវិញ</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Records Table Card -->
+          <div class="card main-card">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th class="ps-3" data-i18n="thId">លេខកូដ</th>
+                      <th data-i18n="thPatient">អ្នកជំងឺ</th>
+                      <th data-i18n="thGenderAge">ភេទ / អាយុ</th>
+                      <th data-i18n="thDepartment">ផ្នែក</th>
+                      <th data-i18n="thType">ប្រភេទបញ្ជូន</th>
+                      <th data-i18n="thSource">ប្រភពបញ្ជូនចូល</th>
+                      <th data-i18n="thDestination">ឈ្មោះមូលដ្ឋានសុខាភិបាល</th>
+                      <th data-i18n="lblOtherHospital">ឈ្មោះមន្ទីរពេទ្យខេត្តផ្សេង</th>
+                      <th data-i18n="thDateIn">ថ្ងៃបញ្ជូនចូល</th>
+                      <th data-i18n="thDateOut">ថ្ងៃចេញ / បញ្ជូនចេញ</th>
+                      <th data-i18n="thDiagnosis">រោគវិនិច្ឆ័យ</th>
+                      <th data-i18n="thDoctor">គ្រូពេទ្យបញ្ជូន</th>
+                      <th class="text-end pe-3" data-i18n="thActions">សកម្មភាព</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recordsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Pagination Footer -->
+            <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+              <div class="d-flex align-items-center gap-2 small text-muted">
+                <span id="paginationInfo"></span>
+                <select id="pageSizeSelect" class="form-select form-select-sm w-auto">
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+                <span data-i18n="perPageText">ជួរ/ទំព័រ</span>
+              </div>
+              <nav aria-label="Records Pagination">
+                <ul class="pagination pagination-sm mb-0" id="paginationControls"></ul>
+              </nav>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: LIST MANAGEMENT -->
+        <section id="view-lists" class="app-view d-none">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h5 class="fw-bold mb-1" data-i18n="listMgmtTitle">គ្រប់គ្រងបញ្ជីទិន្នន័យមូលដ្ឋាន (List Management)</h5>
+              <p class="text-muted small mb-0" data-i18n="listMgmtSubtitle">បន្ថែម កែប្រែ ឬលុបបញ្ជីស្រុកប្រតិបត្តិ មណ្ឌលសុខភាព ផ្នែក និងរោគវិនិច្ឆ័យ</p>
+            </div>
+            <button type="button" class="btn btn-outline-danger btn-sm" onclick="ListManager.resetToDefaults()">
+              <i class="bi bi-arrow-counterclockwise me-1"></i><span data-i18n="btnResetDefaults">កំណត់ឡើងវិញតាមលំនាំដើម</span>
+            </button>
+          </div>
+
+          <!-- Nav Tabs -->
+          <ul class="nav nav-tabs mb-3" id="listMgmtTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active fw-semibold" id="tab-od-btn" data-bs-toggle="tab" data-bs-target="#tab-od" type="button" role="tab">
+                <i class="bi bi-diagram-3 me-1"></i><span data-i18n="tabODFacilities">ស្រុកប្រតិបត្តិ & មណ្ឌលសុខភាព</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-semibold" id="tab-dept-btn" data-bs-toggle="tab" data-bs-target="#tab-dept" type="button" role="tab">
+                <i class="bi bi-building me-1"></i><span data-i18n="tabDepartments">ផ្នែក (Departments)</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-semibold" id="tab-doctor-btn" data-bs-toggle="tab" data-bs-target="#tab-doctor" type="button" role="tab">
+                <i class="bi bi-person-badge me-1"></i><span data-i18n="tabDoctors">ឈ្មោះគ្រូពេទ្យ (Doctors)</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-semibold" id="tab-other-hosp-btn" data-bs-toggle="tab" data-bs-target="#tab-other-hosp" type="button" role="tab">
+                <i class="bi bi-hospital me-1"></i><span data-i18n="tabOtherHospitals">មន្ទីរពេទ្យខេត្តផ្សេង</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-semibold" id="tab-dest-hosp-btn" data-bs-toggle="tab" data-bs-target="#tab-dest-hosp" type="button" role="tab">
+                <i class="bi bi-geo-alt me-1"></i><span data-i18n="tabDestinationHospitals">មន្ទីរពេទ្យគោលដៅ</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Tab 1: ODs & Cascading Facilities -->
+            <div class="tab-pane fade show active" id="tab-od" role="tabpanel">
+              <div class="row g-3">
+                <div class="col-md-5">
+                  <div class="card main-card h-100">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                      <span class="fw-bold" data-i18n="lblOD">ស្រុកប្រតិបត្តិ</span>
+                      <button type="button" class="btn btn-primary btn-sm" onclick="ListManager.openAddModal('od')">
+                        <i class="bi bi-plus-lg me-1"></i><span data-i18n="btnAddOD">បន្ថែមស្រុកប្រតិបត្តិ</span>
+                      </button>
+                    </div>
+                    <div class="list-group list-group-flush" id="odListGroup"></div>
+                  </div>
+                </div>
+
+                <div class="col-md-7">
+                  <div class="card main-card h-100">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                      <span class="fw-bold text-primary" id="selectedODTitle"></span>
+                      <button type="button" id="btnAddFacility" class="btn btn-primary btn-sm" onclick="ListManager.openAddModal('facility')">
+                        <i class="bi bi-plus-lg me-1"></i><span data-i18n="btnAddFacility">បន្ថែមមូលដ្ឋានសុខាភិបាល</span>
+                      </button>
+                    </div>
+                    <div class="card-body p-0">
+                      <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                          <thead>
+                            <tr>
+                              <th class="ps-3" data-i18n="lblNameKm">ឈ្មោះជាភាសាខ្មែរ</th>
+                              <th data-i18n="lblNameEn">ឈ្មោះជាភាសាអង់គ្លេស</th>
+                              <th class="text-end pe-3" data-i18n="thActions">សកម្មភាព</th>
+                            </tr>
+                          </thead>
+                          <tbody id="facilityListBody"></tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Departments -->
+            <div class="tab-pane fade" id="tab-dept" role="tabpanel">
+              <div class="card main-card">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                  <span class="fw-bold" data-i18n="tabDepartments">ផ្នែក (Departments)</span>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="ListManager.openAddModal('department')">
+                    <i class="bi bi-plus-lg me-1"></i><span data-i18n="btnAddDept">បន្ថែមផ្នែក</span>
+                  </button>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                      <thead>
+                        <tr>
+                          <th class="ps-3" data-i18n="lblNameKm">ឈ្មោះជាភាសាខ្មែរ</th>
+                          <th data-i18n="lblNameEn">ឈ្មោះជាភាសាអង់គ្លេស</th>
+                          <th class="text-end pe-3" data-i18n="thActions">សកម្មភាព</th>
+                        </tr>
+                      </thead>
+                      <tbody id="deptListBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Doctors -->
+            <div class="tab-pane fade" id="tab-doctor" role="tabpanel">
+              <div class="card main-card">
+                <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+                  <span class="fw-bold" data-i18n="tabDoctors">ឈ្មោះគ្រូពេទ្យ (Doctors)</span>
+                  <div class="d-flex align-items-center gap-2">
+                    <select id="filterDoctorDept" class="form-select form-select-sm" style="min-width: 190px;"></select>
+                    <button type="button" class="btn btn-primary btn-sm text-nowrap" onclick="ListManager.openAddModal('doctor')">
+                      <i class="bi bi-plus-lg me-1"></i><span data-i18n="btnAddDoctor">បន្ថែមឈ្មោះគ្រូពេទ្យ</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                      <thead>
+                        <tr>
+                          <th class="ps-3" data-i18n="lblNameKm">ឈ្មោះជាភាសាខ្មែរ</th>
+                          <th data-i18n="lblNameEn">ឈ្មោះជាភាសាអង់គ្លេស</th>
+                          <th data-i18n="thDepartment">ផ្នែក</th>
+                          <th class="text-end pe-3" data-i18n="thActions">សកម្មភាព</th>
+                        </tr>
+                      </thead>
+                      <tbody id="doctorListBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Other Provincial Hospitals -->
+            <div class="tab-pane fade" id="tab-other-hosp" role="tabpanel">
+              <div class="card main-card">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                  <span class="fw-bold" data-i18n="tabOtherHospitals">មន្ទីរពេទ្យខេត្តផ្សេង</span>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="ListManager.openAddModal('otherHospital')">
+                    <i class="bi bi-plus-lg me-1"></i><span data-i18n="btnAddOtherHospital">បន្ថែមមន្ទីរពេទ្យខេត្ត</span>
+                  </button>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                      <thead>
+                        <tr>
+                          <th class="ps-3" data-i18n="lblNameKm">ឈ្មោះជាភាសាខ្មែរ</th>
+                          <th data-i18n="lblNameEn">ឈ្មោះជាភាសាអង់គ្លេស</th>
+                          <th class="text-end pe-3" data-i18n="thActions">សកម្មភាព</th>
+                        </tr>
+                      </thead>
+                      <tbody id="otherHospitalListBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 5: Destination Hospitals -->
+            <div class="tab-pane fade" id="tab-dest-hosp" role="tabpanel">
+              <div class="card main-card">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                  <span class="fw-bold" data-i18n="tabDestinationHospitals">មន្ទីរពេទ្យគោលដៅ</span>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="ListManager.openAddModal('destinationHospital')">
+                    <i class="bi bi-plus-lg me-1"></i><span data-i18n="btnAddDestinationHospital">បន្ថែមមន្ទីរពេទ្យគោលដៅ</span>
+                  </button>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                      <thead>
+                        <tr>
+                          <th class="ps-3" data-i18n="lblNameKm">ឈ្មោះជាភាសាខ្មែរ</th>
+                          <th data-i18n="lblNameEn">ឈ្មោះជាភាសាអង់គ្លេស</th>
+                          <th class="text-end pe-3" data-i18n="thActions">សកម្មភាព</th>
+                        </tr>
+                      </thead>
+                      <tbody id="destinationHospitalListBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: USERS & ROLES MANAGEMENT -->
+        <section id="view-users" class="app-view d-none">
+          <div class="mb-3">
+            <h5 class="fw-bold mb-1" data-i18n="usersMgmtTitle">គ្រប់គ្រងអ្នកប្រើប្រាស់ និងតួនាទី (Users & Roles)</h5>
+            <p class="text-muted small mb-0" data-i18n="usersMgmtSubtitle">បង្កើតគណនីអ្នកប្រើប្រាស់ កំណត់តួនាទី និងសិទ្ធិប្រើប្រាស់ប្រព័ន្ធ</p>
+          </div>
+
+          <ul class="nav nav-tabs mb-3" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#tab-users" type="button" role="tab">
+                <i class="bi bi-people me-1"></i><span data-i18n="tabUsers">អ្នកប្រើប្រាស់ (Users)</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tab-roles" type="button" role="tab">
+                <i class="bi bi-shield-check me-1"></i><span data-i18n="tabRoles">តួនាទី និងសិទ្ធិ (Roles)</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Users Tab -->
+            <div class="tab-pane fade show active" id="tab-users" role="tabpanel">
+              <div class="card main-card">
+                <div class="card-header bg-white py-3">
+                  <div class="row g-2 align-items-center">
+                    <div class="col-12 col-md-4">
+                      <input type="text" id="searchUserInput" class="form-control form-control-sm" data-i18n-placeholder="searchPlaceholder" placeholder="ស្វែងរក..." />
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <select id="filterUserRole" class="form-select form-select-sm"></select>
+                    </div>
+                    <div class="col-6 col-md-2">
+                      <select id="filterUserStatus" class="form-select form-select-sm">
+                        <option value="" data-i18n="filterAllStatuses">គ្រប់ស្ថានភាព</option>
+                        <option value="active" data-i18n="statusActive">សកម្ម (Active)</option>
+                        <option value="inactive" data-i18n="statusInactive">ផ្អាក (Inactive)</option>
+                      </select>
+                    </div>
+                    <div class="col-12 col-md-3 text-md-end">
+                      <button type="button" class="btn btn-primary btn-sm" onclick="UserRoleManager.openAddUserModal()">
+                        <i class="bi bi-person-plus me-1"></i><span data-i18n="btnAddUser">បន្ថែមអ្នកប្រើប្រាស់</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                      <thead>
+                        <tr>
+                          <th class="ps-3" data-i18n="thFullName">ឈ្មោះពេញ</th>
+                          <th data-i18n="thUsername">គណនី</th>
+                          <th data-i18n="thRole">តួនាទី</th>
+                          <th data-i18n="thDepartment">ផ្នែក</th>
+                          <th data-i18n="thStatus">ស្ថានភាព</th>
+                          <th class="text-end pe-3" data-i18n="thActions">សកម្មភាព</th>
+                        </tr>
+                      </thead>
+                      <tbody id="usersTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Roles Tab -->
+            <div class="tab-pane fade" id="tab-roles" role="tabpanel">
+              <div class="card main-card">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                  <span class="fw-bold" data-i18n="tabRoles">តួនាទី និងសិទ្ធិ (Roles)</span>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="UserRoleManager.openAddRoleModal()">
+                    <i class="bi bi-plus-lg me-1"></i><span data-i18n="btnAddRole">បន្ថែមតួនាទី</span>
+                  </button>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                      <thead>
+                        <tr>
+                          <th class="ps-3" data-i18n="lblNameKm">ឈ្មោះជាភាសាខ្មែរ</th>
+                          <th data-i18n="lblNameEn">ឈ្មោះជាភាសាអង់គ្លេស</th>
+                          <th data-i18n="thPermissions">សិទ្ធិប្រើប្រាស់</th>
+                          <th data-i18n="thUsersCount">ចំនួនអ្នកប្រើ</th>
+                          <th class="text-end pe-3" data-i18n="thActions">សកម្មភាព</th>
+                        </tr>
+                      </thead>
+                      <tbody id="rolesTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: INCOMING REFERRAL REPORT -->
+        <section id="view-report-incoming" class="app-view d-none">
+          <!-- Official Print Header -->
+          <div class="print-report-header">
+            <div class="print-report-top">
+              <div class="print-report-logo-box">
+                <i class="bi bi-hospital fs-1 text-primary print-logo-fallback"></i>
+                <img class="print-logo-img d-none" alt="Hospital Logo" />
+              </div>
+              <div class="print-report-motto">
+                <div>ព្រះរាជាណាចក្រកម្ពុជា</div>
+                <div>ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
+              </div>
+              <div class="print-report-logo-box"></div>
+            </div>
+            <div class="print-report-hospital print-hospital-name">មន្ទីរពេទ្យបង្អែកខេត្តសៀមរាប</div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h5 class="fw-bold mb-1">
+                <span data-i18n="reportIncomingTitle">របាយការណ៍ការបញ្ជូនជំងឺចូល (Incoming Referral Report)</span>
+                <span id="rptInDeptTitle" class="text-primary fw-semibold"></span>
+              </h5>
+              <p class="text-muted small mb-0" data-i18n="reportIncomingSubtitle">ស្ថិតិ និងបញ្ជីលម្អិតនៃការបញ្ជូនអ្នកជំងឺចូលពីស្រុកប្រតិបត្តិ និងមន្ទីរពេទ្យខេត្តផ្សេង</p>
+            </div>
+            <div class="d-flex gap-2 no-print">
+              <button type="button" class="btn btn-outline-success btn-sm" onclick="ReportManager.exportIncomingCSV()">
+                <i class="bi bi-file-earmark-spreadsheet me-1"></i><span data-i18n="btnExportCsv">ទាញយក CSV</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i><span data-i18n="btnPrintReport">បោះពុម្ពរបាយការណ៍</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Incoming Filters -->
+          <div class="card main-card mb-4 no-print">
+            <div class="card-body">
+              <div class="row g-2 align-items-center">
+                <div class="col-12 col-md-4">
+                  <select id="rptInDept" class="form-select form-select-sm"></select>
+                </div>
+                <div class="col-6 col-md-4">
+                  <select id="rptInOD" class="form-select form-select-sm"></select>
+                </div>
+                <div class="col-6 col-md-4">
+                  <select id="rptInFacility" class="form-select form-select-sm"></select>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2 mt-3 pt-2 border-top flex-wrap">
+                <div class="btn-group btn-group-sm" role="group" id="rptInQuickDate">
+                  <button type="button" class="btn btn-outline-primary active" data-quick-date="all" data-i18n="quickDateAll">ទាំងអស់</button>
+                  <button type="button" class="btn btn-outline-primary" data-quick-date="today" data-i18n="quickDateToday">ថ្ងៃនេះ</button>
+                  <button type="button" class="btn btn-outline-primary" data-quick-date="month" data-i18n="quickDateMonth">ខែនេះ</button>
+                  <button type="button" class="btn btn-outline-primary" data-quick-date="year" data-i18n="quickDateYear">ឆ្នាំនេះ</button>
+                </div>
+                <div class="input-group input-group-sm w-auto">
+                  <span class="input-group-text bg-light text-muted" data-i18n="filterDateFrom">ចាប់ពីថ្ងៃ</span>
+                  <input type="date" id="rptInDateFrom" class="form-control" />
+                </div>
+                <div class="input-group input-group-sm w-auto">
+                  <span class="input-group-text bg-light text-muted" data-i18n="filterDateTo">ដល់ថ្ងៃ</span>
+                  <input type="date" id="rptInDateTo" class="form-control" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Incoming KPIs -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                  <div class="stat-icon bg-info-subtle text-info-emphasis"><i class="bi bi-arrow-down-left-circle-fill"></i></div>
+                  <div>
+                    <div class="text-muted small" data-i18n="rptTotalIncoming">បញ្ជូនចូលសរុប</div>
+                    <div class="fs-4 fw-bold" id="rptInStatTotal">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                  <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-diagram-3-fill"></i></div>
+                  <div>
+                    <div class="text-muted small" data-i18n="rptFromOD">មកពីស្រុកប្រតិបត្តិ (OD)</div>
+                    <div class="fs-4 fw-bold" id="rptInStatOD">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                  <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-hospital-fill"></i></div>
+                  <div>
+                    <div class="text-muted small" data-i18n="rptFromOtherProv">មកពីមន្ទីរពេទ្យខេត្តផ្សេង</div>
+                    <div class="fs-4 fw-bold" id="rptInStatOtherProv">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Incoming Breakdowns -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <div class="card main-card h-100">
+                <div class="card-header bg-white border-0 pt-3 pb-0"><h6 class="fw-bold mb-0" data-i18n="dashODBreakdown">សង្ខេបតាមស្រុកប្រតិបត្តិ</h6></div>
+                <div class="card-body" id="rptInODBreakdown"></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card main-card h-100">
+                <div class="card-header bg-white border-0 pt-3 pb-0"><h6 class="fw-bold mb-0" data-i18n="rptByDepartment">សង្ខេបតាមផ្នែក</h6></div>
+                <div class="card-body" id="rptInDeptBreakdown"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Incoming Report Table -->
+          <div class="card main-card">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th class="ps-3" data-i18n="thId">លេខកូដ</th>
+                      <th data-i18n="thPatient">អ្នកជំងឺ</th>
+                      <th data-i18n="thGenderAge">ភេទ / អាយុ</th>
+                      <th data-i18n="thDepartment">ផ្នែក</th>
+                      <th data-i18n="thSource">ប្រភពបញ្ជូនចូល</th>
+                      <th data-i18n="thDestination">ឈ្មោះមូលដ្ឋានសុខាភិបាល</th>
+                      <th data-i18n="lblOtherHospital">ឈ្មោះមន្ទីរពេទ្យខេត្តផ្សេង</th>
+                      <th data-i18n="thDateIn">ថ្ងៃបញ្ជូនចូល</th>
+                      <th data-i18n="thDateOut">ថ្ងៃចេញ</th>
+                      <th data-i18n="thDiagnosis">រោគវិនិច្ឆ័យ</th>
+                      <th class="pe-3" data-i18n="thDoctor">គ្រូពេទ្យបញ្ជូន</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rptInTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: OUTGOING REFERRAL REPORT -->
+        <section id="view-report-outgoing" class="app-view d-none">
+          <!-- Official Print Header -->
+          <div class="print-report-header">
+            <div class="print-report-top">
+              <div class="print-report-logo-box">
+                <i class="bi bi-hospital fs-1 text-primary print-logo-fallback"></i>
+                <img class="print-logo-img d-none" alt="Hospital Logo" />
+              </div>
+              <div class="print-report-motto">
+                <div>ព្រះរាជាណាចក្រកម្ពុជា</div>
+                <div>ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
+              </div>
+              <div class="print-report-logo-box"></div>
+            </div>
+            <div class="print-report-hospital print-hospital-name">មន្ទីរពេទ្យបង្អែកខេត្តសៀមរាប</div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h5 class="fw-bold mb-1">
+                <span data-i18n="reportOutgoingTitle">របាយការណ៍ការបញ្ជូនជំងឺចេញ (Outgoing Referral Report)</span>
+                <span id="rptOutDeptTitle" class="text-primary fw-semibold"></span>
+              </h5>
+              <p class="text-muted small mb-0" data-i18n="reportOutgoingSubtitle">ស្ថិតិ និងបញ្ជីលម្អិតនៃការបញ្ជូនអ្នកជំងឺចេញទៅមន្ទីរពេទ្យជាតិ និងគ្លីនិកឯកជន</p>
+            </div>
+            <div class="d-flex gap-2 no-print">
+              <button type="button" class="btn btn-outline-success btn-sm" onclick="ReportManager.exportOutgoingCSV()">
+                <i class="bi bi-file-earmark-spreadsheet me-1"></i><span data-i18n="btnExportCsv">ទាញយក CSV</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i><span data-i18n="btnPrintReport">បោះពុម្ពរបាយការណ៍</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Outgoing Filters -->
+          <div class="card main-card mb-4 no-print">
+            <div class="card-body">
+              <div class="row g-2 align-items-center">
+                <div class="col-12 col-md-4">
+                  <select id="rptOutDept" class="form-select form-select-sm"></select>
+                </div>
+                <div class="col-6 col-md-4">
+                  <select id="rptOutFacType" class="form-select form-select-sm">
+                    <option value="" data-i18n="optSelectOutgoingType">-- ជ្រើសរើសប្រភេទមូលដ្ឋាន --</option>
+                    <option value="national_hospital" data-i18n="optNationalHospital">មន្ទីរពេទ្យជាតិ (National Hospital)</option>
+                    <option value="private_clinic" data-i18n="optPrivateClinic">គ្លីនិកឯកជន (Private Clinic)</option>
+                  </select>
+                </div>
+                <div class="col-6 col-md-4">
+                  <select id="rptOutDestHosp" class="form-select form-select-sm"></select>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2 mt-3 pt-2 border-top flex-wrap">
+                <div class="btn-group btn-group-sm" role="group" id="rptOutQuickDate">
+                  <button type="button" class="btn btn-outline-primary active" data-quick-date="all" data-i18n="quickDateAll">ទាំងអស់</button>
+                  <button type="button" class="btn btn-outline-primary" data-quick-date="today" data-i18n="quickDateToday">ថ្ងៃនេះ</button>
+                  <button type="button" class="btn btn-outline-primary" data-quick-date="month" data-i18n="quickDateMonth">ខែនេះ</button>
+                  <button type="button" class="btn btn-outline-primary" data-quick-date="year" data-i18n="quickDateYear">ឆ្នាំនេះ</button>
+                </div>
+                <div class="input-group input-group-sm w-auto">
+                  <span class="input-group-text bg-light text-muted" data-i18n="filterDateFrom">ចាប់ពីថ្ងៃ</span>
+                  <input type="date" id="rptOutDateFrom" class="form-control" />
+                </div>
+                <div class="input-group input-group-sm w-auto">
+                  <span class="input-group-text bg-light text-muted" data-i18n="filterDateTo">ដល់ថ្ងៃ</span>
+                  <input type="date" id="rptOutDateTo" class="form-control" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outgoing KPIs -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                  <div class="stat-icon bg-warning-subtle text-warning-emphasis"><i class="bi bi-arrow-up-right-circle-fill"></i></div>
+                  <div>
+                    <div class="text-muted small" data-i18n="rptTotalOutgoing">បញ្ជូនចេញសរុប</div>
+                    <div class="fs-4 fw-bold" id="rptOutStatTotal">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                  <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-building-fill-check"></i></div>
+                  <div>
+                    <div class="text-muted small" data-i18n="rptToNational">ទៅមន្ទីរពេទ្យជាតិ</div>
+                    <div class="fs-4 fw-bold" id="rptOutStatNational">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                  <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-heart-pulse-fill"></i></div>
+                  <div>
+                    <div class="text-muted small" data-i18n="rptToPrivate">ទៅគ្លីនិកឯកជន</div>
+                    <div class="fs-4 fw-bold" id="rptOutStatPrivate">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outgoing Breakdowns -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <div class="card main-card h-100">
+                <div class="card-header bg-white border-0 pt-3 pb-0"><h6 class="fw-bold mb-0" data-i18n="rptByDestination">សង្ខេបតាមមន្ទីរពេទ្យគោលដៅ</h6></div>
+                <div class="card-body" id="rptOutDestBreakdown"></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card main-card h-100">
+                <div class="card-header bg-white border-0 pt-3 pb-0"><h6 class="fw-bold mb-0" data-i18n="rptByDepartment">សង្ខេបតាមផ្នែក</h6></div>
+                <div class="card-body" id="rptOutDeptBreakdown"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outgoing Report Table -->
+          <div class="card main-card">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th class="ps-3" data-i18n="thId">លេខកូដ</th>
+                      <th data-i18n="thPatient">អ្នកជំងឺ</th>
+                      <th data-i18n="thGenderAge">ភេទ / អាយុ</th>
+                      <th data-i18n="thDepartment">ផ្នែក</th>
+                      <th data-i18n="lblOutgoingFacilityType">ប្រភេទមូលដ្ឋានគោលដៅ</th>
+                      <th data-i18n="lblDestinationHospital">មន្ទីរពេទ្យគោលដៅ</th>
+                      <th data-i18n="thDateIn">ថ្ងៃបញ្ជូនចូល</th>
+                      <th data-i18n="thDateOut">ថ្ងៃបញ្ជូនចេញ</th>
+                      <th data-i18n="thDiagnosis">រោគវិនិច្ឆ័យ</th>
+                      <th class="pe-3" data-i18n="thDoctor">គ្រូពេទ្យបញ្ជូន</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rptOutTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Referral Modal -->
+  <div class="modal fade" id="referralModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable modal-fullscreen-md-down">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-primary text-white py-3 px-4">
+          <h5 class="modal-title fw-bold" id="referralModalTitle" data-i18n="modalAddTitle">បញ្ចូលព័ត៌មានបញ្ជូនអ្នកជំងឺ</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <form id="referralForm" novalidate>
+          <div class="modal-body p-3 p-md-4">
+            <input type="hidden" id="recordId" />
+
+            <!-- Section 1: Patient Information -->
+            <div class="section-header">
+              <i class="bi bi-person-vcard me-2"></i><span data-i18n="sectionPatient">ព័ត៌មានទូទៅរបស់អ្នកជំងឺ</span>
+            </div>
+
+            <div class="row g-3 g-md-4 mb-4">
+              <div class="col-12 col-md-6 col-lg-5">
+                <label for="patientName" class="form-label fw-medium">
+                  <span data-i18n="lblPatientName">ឈ្មោះអ្នកជំងឺ</span><span class="required-star">*</span>
+                </label>
+                <input type="text" class="form-control" id="patientName" required />
+              </div>
+
+              <div class="col-6 col-md-3 col-lg-3">
+                <label for="gender" class="form-label fw-medium">
+                  <span data-i18n="lblGender">ភេទ</span><span class="required-star">*</span>
+                </label>
+                <select class="form-select" id="gender" required>
+                  <option value="" data-i18n="optSelectGender">-- ជ្រើសរើសភេទ --</option>
+                  <option value="male" data-i18n="optMale">ប្រុស</option>
+                  <option value="female" data-i18n="optFemale">ស្រី</option>
+                </select>
+              </div>
+
+              <div class="col-6 col-md-3 col-lg-4">
+                <label for="age" class="form-label fw-medium">
+                  <span data-i18n="lblAge">អាយុ (ឆ្នាំ)</span><span class="required-star">*</span>
+                </label>
+                <input type="number" class="form-control" id="age" min="0" max="130" required />
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="department" class="form-label fw-medium">
+                  <span data-i18n="lblDepartment">ផ្នែកដែលត្រូវបញ្ជូនចូល</span><span class="required-star">*</span>
+                </label>
+                <select class="form-select" id="department" required></select>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="referralType" class="form-label fw-medium">
+                  <span data-i18n="lblReferralType">ប្រភេទបញ្ជូន</span><span class="required-star">*</span>
+                </label>
+                <select class="form-select" id="referralType" required>
+                  <option value="feedback" data-i18n="optFeedback">ព័ត៌មានត្រលប់ (បញ្ជូនចូលពីក្រៅ)</option>
+                  <option value="outgoing" data-i18n="optOutgoing">បញ្ជូនចេញ</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Section 2: Referral Details -->
+            <div class="section-header">
+              <i class="bi bi-arrow-left-right me-2"></i><span data-i18n="sectionReferral">ព័ត៌មាននៃការបញ្ជូន</span>
+            </div>
+
+            <!-- Shared Referral In Date (Applies to both Feedback & Outgoing) -->
+            <div class="row g-3 g-md-4 mb-3">
+              <div class="col-12 col-md-6">
+                <label for="referralInDate" class="form-label fw-medium">
+                  <span data-i18n="lblReferralInDate">កាលបរិច្ឆេទ បញ្ជូនចូល</span><span class="required-star">*</span>
+                </label>
+                <input type="date" class="form-control" id="referralInDate" required />
+              </div>
+            </div>
+
+            <!-- Conditional Block A: Feedback -->
+            <div id="feedbackSection">
+              <div class="row g-3 g-md-4 mb-3">
+                <div class="col-12 col-md-6">
+                  <label for="dischargeDate" class="form-label fw-medium">
+                    <span data-i18n="lblDischargeDate">កាលបរិច្ឆេទ ចេញ</span><span class="required-star">*</span>
+                  </label>
+                  <input type="date" class="form-control" id="dischargeDate" />
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label for="facilityType" class="form-label fw-medium">
+                    <span data-i18n="lblFacilityType">ប្រភេទមូលដ្ឋានបញ្ជូនចូល</span><span class="required-star">*</span>
+                  </label>
+                  <select class="form-select" id="facilityType">
+                    <option value="" data-i18n="optSelectFacilityType">-- ជ្រើសរើសប្រភេទមូលដ្ឋាន --</option>
+                    <option value="od" data-i18n="optOD">ស្រុកប្រតិបត្តិ (OD)</option>
+                    <option value="other_provincial" data-i18n="optOtherProvincial">បញ្ជូនមកពី មន្ទីរពេទ្យខេត្តផ្សេង</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Sub-block: OD & Independent List -->
+              <div id="odBlock" class="row g-3 g-md-4 mb-3 p-3 bg-light rounded-3 border d-none">
+                <div class="col-12 col-md-6">
+                  <label for="odName" class="form-label fw-medium">
+                    <span data-i18n="lblOD">ជ្រើសរើសស្រុកប្រតិបត្តិ</span><span class="required-star">*</span>
+                  </label>
+                  <select class="form-select" id="odName"></select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label for="healthCenter" class="form-label fw-medium">
+                    <span data-i18n="lblHealthCenter">ឈ្មោះមូលដ្ឋានសុខាភិបាលតាមស្រុកប្រតិបត្តិ (Independent List)</span><span class="required-star">*</span>
+                  </label>
+                  <select class="form-select" id="healthCenter" disabled>
+                    <option value="" data-i18n="optSelectHC">-- សូមជ្រើសរើសស្រុកប្រតិបត្តិជាមុន --</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Sub-block: Other Provincial Hospital -->
+              <div id="otherProvincialBlock" class="row g-3 g-md-4 mb-3 d-none">
+                <div class="col-12">
+                  <label for="otherHospital" class="form-label fw-medium">
+                    <span data-i18n="lblOtherHospital">ឈ្មោះមន្ទីរពេទ្យខេត្តផ្សេង</span><span class="required-star">*</span>
+                  </label>
+                  <select class="form-select" id="otherHospital"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Conditional Block B: Outgoing -->
+            <div id="outgoingSection" class="d-none">
+              <div class="row g-3 g-md-4 mb-3">
+                <div class="col-12 col-md-4">
+                  <label for="referralOutDate" class="form-label fw-medium">
+                    <span data-i18n="lblReferralOutDate">កាលបរិច្ឆេទ បញ្ជូនចេញ</span><span class="required-star">*</span>
+                  </label>
+                  <input type="date" class="form-control" id="referralOutDate" />
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label for="outgoingFacilityType" class="form-label fw-medium">
+                    <span data-i18n="lblOutgoingFacilityType">ប្រភេទមូលដ្ឋានគោលដៅ</span><span class="required-star">*</span>
+                  </label>
+                  <select class="form-select" id="outgoingFacilityType">
+                    <option value="" data-i18n="optSelectOutgoingType">-- ជ្រើសរើសប្រភេទមូលដ្ឋាន --</option>
+                    <option value="national_hospital" data-i18n="optNationalHospital">មន្ទីរពេទ្យជាតិ (National Hospital)</option>
+                    <option value="private_clinic" data-i18n="optPrivateClinic">គ្លីនិកឯកជន (Private Clinic)</option>
+                  </select>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label for="destinationHospital" class="form-label fw-medium">
+                    <span data-i18n="lblDestinationHospital">មន្ទីរពេទ្យគោលដៅ / កន្លែងបញ្ជូនទៅ</span><span class="required-star">*</span>
+                  </label>
+                  <select class="form-select" id="destinationHospital"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Shared Clinical Fields -->
+            <div class="row g-3 g-md-4">
+              <div class="col-12 col-md-6">
+                <label for="referringDoctor" class="form-label fw-medium" data-i18n="lblReferringDoctor">ឈ្មោះគ្រូពេទ្យបញ្ជូន</label>
+                <select class="form-select" id="referringDoctor" disabled>
+                  <option value="" data-i18n="optSelectDeptFirst">-- សូមជ្រើសរើសផ្នែកជាមុន --</option>
+                </select>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="diagnosis" class="form-label fw-medium">
+                  <span data-i18n="lblDiagnosis">រោគវិនិច្ឆ័យ</span><span class="required-star">*</span>
+                </label>
+                <input type="text" class="form-control" id="diagnosis" data-i18n-placeholder="phDiagnosis" placeholder="សរសេរឈ្មោះរោគវិនិច្ឆ័យ..." required />
+              </div>
+
+              <div class="col-12">
+                <label for="notes" class="form-label fw-medium" data-i18n="lblNotes">កំណត់សម្គាល់បន្ថែម</label>
+                <textarea class="form-control" id="notes" rows="2" data-i18n-placeholder="phNotes" placeholder="ព័ត៌មានបន្ថែម (បើមាន)..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btnCancel">បោះបង់</button>
+            <button type="submit" class="btn btn-primary fw-semibold" id="btnSubmitForm" data-i18n="btnSave">រក្សាទុកទិន្នន័យ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit List Item Modal -->
+  <div class="modal fade" id="listItemModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title fw-bold" id="listItemModalTitle">List Item</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="listItemForm" novalidate>
+          <div class="modal-body p-4">
+            <div class="mb-3 d-none" id="listItemDeptGroup">
+              <label for="listItemDept" class="form-label fw-medium">
+                <span data-i18n="lblDoctorDept">ផ្នែករបស់គ្រូពេទ្យ</span><span class="required-star">*</span>
+              </label>
+              <select class="form-select" id="listItemDept"></select>
+            </div>
+            <div class="mb-3">
+              <label for="listItemKm" class="form-label fw-medium">
+                <span data-i18n="lblNameKm">ឈ្មោះជាភាសាខ្មែរ</span><span class="required-star">*</span>
+              </label>
+              <input type="text" class="form-control" id="listItemKm" required />
+            </div>
+            <div class="mb-0">
+              <label for="listItemEn" class="form-label fw-medium">
+                <span data-i18n="lblNameEn">ឈ្មោះជាភាសាអង់គ្លេស</span><span class="required-star">*</span>
+              </label>
+              <input type="text" class="form-control" id="listItemEn" required />
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btnCancel">បោះបង់</button>
+            <button type="submit" class="btn btn-primary fw-semibold" data-i18n="btnSave">រក្សាទុកទិន្នន័យ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Details Modal -->
+  <div class="modal fade" id="viewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title fw-bold" data-i18n="modalViewTitle">ព័ត៌មានលម្អិតអ្នកជំងឺ</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="viewModalBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btnClose">បិទ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- System & Google Sheet Settings Modal -->
+  <div class="modal fade" id="settingsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title fw-bold"><i class="bi bi-gear me-2"></i><span data-i18n="modalSettingsTitle">ការកំណត់ប្រព័ន្ធ និង Google Sheet</span></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <!-- Section 1: System Title & Logo -->
+          <div class="section-header">
+            <i class="bi bi-brush me-2"></i><span data-i18n="sectionBranding">កំណត់ចំណងជើង និងរូបសញ្ញាប្រព័ន្ធ (Title & Logo)</span>
+          </div>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label for="brandTitleKm" class="form-label fw-medium" data-i18n="lblBrandTitleKm">ចំណងជើងប្រព័ន្ធ (ខ្មែរ)</label>
+              <input type="text" class="form-control" id="brandTitleKm" placeholder="ការបញ្ជូនជំងឺ" />
+            </div>
+            <div class="col-md-6">
+              <label for="brandTitleEn" class="form-label fw-medium" data-i18n="lblBrandTitleEn">ចំណងជើងប្រព័ន្ធ (អង់គ្លេស)</label>
+              <input type="text" class="form-control" id="brandTitleEn" placeholder="Patient Referral" />
+            </div>
+            <div class="col-md-6">
+              <label for="brandSubtitle" class="form-label fw-medium" data-i18n="lblBrandSubtitle">ចំណងជើងរង (Subtitle)</label>
+              <input type="text" class="form-control" id="brandSubtitle" placeholder="Referral System v2.0" />
+            </div>
+            <div class="col-md-6">
+              <label for="brandLogoFile" class="form-label fw-medium" data-i18n="lblBrandLogo">រូបសញ្ញា (Logo)</label>
+              <div class="d-flex align-items-center gap-2">
+                <span class="sidebar-brand-icon flex-shrink-0" id="brandLogoPreviewBox" style="width: 38px; height: 38px;">
+                  <i id="brandLogoPreviewIcon" class="bi bi-hospital fs-6"></i>
+                  <img id="brandLogoPreviewImg" class="d-none" alt="Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" />
+                </span>
+                <input type="file" class="form-control form-control-sm" id="brandLogoFile" accept="image/*" />
+                <button type="button" id="btnResetLogo" class="btn btn-outline-secondary btn-sm text-nowrap" data-i18n="btnRemoveLogo">ប្រើរូបសញ្ញាដើម</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Google Sheet Connection -->
+          <div class="section-header">
+            <i class="bi bi-table me-2"></i><span data-i18n="sectionGoogleSheet">ការភ្ជាប់ Google Sheet</span>
+          </div>
+          <div class="mb-3">
+            <label for="scriptUrlInput" class="form-label fw-semibold" data-i18n="lblScriptUrl">Google Apps Script Web App URL</label>
+            <input type="url" class="form-control" id="scriptUrlInput" data-i18n-placeholder="phScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+            <div class="form-text mt-2" data-i18n="settingsHelp">
+              ប្រសិនបើទុកទទេ ប្រព័ន្ធនឹងរក្សាទុកទិន្នន័យបណ្តោះអាសន្នក្នុង Browser (LocalStorage)។
+            </div>
+          </div>
+          <div id="settingsStatusAlert" class="alert d-none mb-0" role="alert"></div>
+        </div>
+        <div class="modal-footer justify-content-between bg-light">
+          <button type="button" class="btn btn-outline-danger btn-sm" onclick="App.clearDemoData()">
+            <i class="bi bi-trash me-1"></i><span data-i18n="btnClearDemo">លុបទិន្នន័យសាកល្បង</span>
+          </button>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-primary" onclick="App.testConnection()" data-i18n="btnTestConn">សាកល្បងការភ្ជាប់</button>
+            <button type="button" class="btn btn-primary" onclick="App.saveSettings()" data-i18n="btnSaveSettings">រក្សាទុកការកំណត់</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-primary text-white py-3">
+          <div>
+            <h5 class="modal-title fw-bold mb-0" data-i18n="loginTitle">ចូលប្រើប្រាស់ប្រព័ន្ធ</h5>
+            <small class="text-white-50" data-i18n="loginSubtitle">សូមបញ្ចូលឈ្មោះគណនី និងពាក្យសម្ងាត់របស់អ្នក</small>
+          </div>
+        </div>
+        <form id="loginForm" novalidate>
+          <div class="modal-body p-4">
+            <div id="loginErrorAlert" class="alert alert-danger d-none" role="alert"></div>
+            <div class="mb-3">
+              <label for="loginUsername" class="form-label fw-medium" data-i18n="lblUsername">ឈ្មោះគណនី (Username)</label>
+              <input type="text" class="form-control" id="loginUsername" required autocomplete="username" />
+            </div>
+            <div class="mb-0">
+              <label for="loginPassword" class="form-label fw-medium" data-i18n="lblPassword">ពាក្យសម្ងាត់</label>
+              <input type="password" class="form-control" id="loginPassword" required autocomplete="current-password" />
+            </div>
+          </div>
+          <div class="modal-footer justify-content-end bg-light">
+            <button type="submit" class="btn btn-primary fw-semibold px-4" data-i18n="btnLogin">ចូលប្រព័ន្ធ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit User Modal -->
+  <div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title fw-bold" id="userModalTitle">User</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="userForm" novalidate>
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label for="userFullName" class="form-label fw-medium"><span data-i18n="lblFullName">ឈ្មោះពេញ</span><span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="userFullName" required />
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="userUsername" class="form-label fw-medium"><span data-i18n="lblUsername">ឈ្មោះគណនី</span><span class="required-star">*</span></label>
+                <input type="text" class="form-control" id="userUsername" required />
+              </div>
+              <div class="col-md-6">
+                <label for="userPassword" class="form-label fw-medium"><span data-i18n="lblPassword">ពាក្យសម្ងាត់</span></label>
+                <input type="password" class="form-control" id="userPassword" />
+                <div class="form-text d-none" id="userPasswordHint" data-i18n="lblPasswordHintEdit">ទុកទទេប្រសិនបើមិនចង់ប្តូរពាក្យសម្ងាត់</div>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="userRole" class="form-label fw-medium"><span data-i18n="lblRole">តួនាទី</span><span class="required-star">*</span></label>
+                <select class="form-select" id="userRole" required></select>
+              </div>
+              <div class="col-md-6">
+                <label for="userDepartment" class="form-label fw-medium" data-i18n="lblDepartment">ផ្នែក</label>
+                <select class="form-select" id="userDepartment"></select>
+              </div>
+              <div class="col-12">
+                <label for="userStatus" class="form-label fw-medium" data-i18n="lblStatus">ស្ថានភាព</label>
+                <select class="form-select" id="userStatus">
+                  <option value="active" data-i18n="statusActive">សកម្ម (Active)</option>
+                  <option value="inactive" data-i18n="statusInactive">ផ្អាក (Inactive)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btnCancel">បោះបង់</button>
+            <button type="submit" class="btn btn-primary fw-semibold" data-i18n="btnSave">រក្សាទុកទិន្នន័យ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Role Modal -->
+  <div class="modal fade" id="roleModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title fw-bold" id="roleModalTitle">Role</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="roleForm" novalidate>
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label for="roleNameKm" class="form-label fw-medium"><span data-i18n="lblNameKm">ឈ្មោះជាភាសាខ្មែរ</span><span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="roleNameKm" required />
+            </div>
+            <div class="mb-3">
+              <label for="roleNameEn" class="form-label fw-medium"><span data-i18n="lblNameEn">ឈ្មោះជាភាសាអង់គ្លេស</span><span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="roleNameEn" required />
+            </div>
+            <div class="mb-0">
+              <label class="form-label fw-medium" data-i18n="lblPermissions">ជ្រើសរើសសិទ្ធិប្រើប្រាស់</label>
+              <div class="row g-2 p-3 bg-light rounded border" id="rolePermissionsContainer"></div>
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btnCancel">បោះបង់</button>
+            <button type="submit" class="btn btn-primary fw-semibold" data-i18n="btnSave">រក្សាទុកទិន្នន័យ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body fw-medium" id="appToastBody">Saved!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Modular App Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/list-manager.js"></script>
+  <script src="js/users-manager.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
