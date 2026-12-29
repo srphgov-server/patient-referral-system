@@ -4,6 +4,7 @@
  */
 
 const APP_CONFIG = {
+  DEFAULT_GAS_URL: 'https://script.google.com/macros/s/AKfycbzqTgCEVa3VErePfrQzm49-PARo7iZPBm1d8Qs1O69dlwfPviLnsnyTfFRogeGKuwiu0w/exec',
   STORAGE_KEYS: {
     RECORDS: 'patient_referrals_demo_v1',
     LISTS: 'patient_referrals_lists_v1',

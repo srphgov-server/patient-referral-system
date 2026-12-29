@@ -4,7 +4,7 @@
  */
 
 const DataStore = {
-  gasUrl: localStorage.getItem(APP_CONFIG.STORAGE_KEYS.GAS_URL) || '',
+  gasUrl: localStorage.getItem(APP_CONFIG.STORAGE_KEYS.GAS_URL) || APP_CONFIG.DEFAULT_GAS_URL || '',
   records: [],
   lists: null,
   usersData: null,
