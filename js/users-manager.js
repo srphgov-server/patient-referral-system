@@ -11,12 +11,19 @@ const AuthManager = {
     document.getElementById('loginForm').addEventListener('submit', (e) => this.handleLoginSubmit(e));
     document.getElementById('btnLogout').addEventListener('click', () => this.logout());
 
+    // Clear any legacy persistent session from older versions
+    try {
+      localStorage.removeItem(APP_CONFIG.STORAGE_KEYS.SESSION);
+    } catch {
+      // Ignore storage errors
+    }
+
     this.restoreSession();
   },
 
   restoreSession() {
     try {
-      const raw = localStorage.getItem(APP_CONFIG.STORAGE_KEYS.SESSION);
+      const raw = sessionStorage.getItem(APP_CONFIG.STORAGE_KEYS.SESSION);
       if (raw) {
         const { userId } = JSON.parse(raw);
         const user = (DataStore.usersData.users || []).find((u) => u.id === userId && u.status === 'active');
@@ -27,7 +34,7 @@ const AuthManager = {
         }
       }
     } catch {
-      // Ignore invalid session
+      // Ignore invalid or blocked sessionStorage
     }
     this.currentUser = null;
     this.updateUserUI();
@@ -47,12 +54,20 @@ const AuthManager = {
     this.attemptLogin(username, password);
   },
 
-  attemptLogin(username, password) {
+  async attemptLogin(username, password) {
     const errEl = document.getElementById('loginErrorAlert');
     const hash = DataStore.hashPassword(password);
-    const user = (DataStore.usersData.users || []).find(
-      (u) => u.username.toLowerCase() === username.toLowerCase() && u.passwordHash === hash && u.status === 'active'
-    );
+    const findUser = () =>
+      (DataStore.usersData.users || []).find(
+        (u) => u.username.toLowerCase() === username.toLowerCase() && u.passwordHash === hash && u.status === 'active'
+      );
+
+    let user = findUser();
+    // If not found locally and Google Sheet is connected, sync latest users across browsers
+    if (!user && DataStore.gasUrl) {
+      await DataStore.syncUsersDataFromRemote();
+      user = findUser();
+    }
 
     if (!user) {
       errEl.textContent = I18nManager.t('msgLoginFailed');
@@ -62,7 +77,11 @@ const AuthManager = {
 
     errEl.classList.add('d-none');
     this.currentUser = user;
-    localStorage.setItem(APP_CONFIG.STORAGE_KEYS.SESSION, JSON.stringify({ userId: user.id }));
+    try {
+      sessionStorage.setItem(APP_CONFIG.STORAGE_KEYS.SESSION, JSON.stringify({ userId: user.id }));
+    } catch {
+      // Keep in-memory session if sessionStorage is restricted
+    }
     this.loginModal.hide();
     this.updateUserUI();
     App.onAuthChanged();
@@ -71,7 +90,12 @@ const AuthManager = {
 
   logout() {
     this.currentUser = null;
-    localStorage.removeItem(APP_CONFIG.STORAGE_KEYS.SESSION);
+    try {
+      sessionStorage.removeItem(APP_CONFIG.STORAGE_KEYS.SESSION);
+      localStorage.removeItem(APP_CONFIG.STORAGE_KEYS.SESSION);
+    } catch {
+      // Ignore storage errors
+    }
     this.updateUserUI();
     this.showLogin();
     UI.showToast(I18nManager.t('msgLogoutSuccess'));
