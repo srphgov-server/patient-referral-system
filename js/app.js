@@ -806,8 +806,13 @@ const App = {
   updateLogoPreview(dataUrl) {
     const img = document.getElementById('brandLogoPreviewImg');
     const icon = document.getElementById('brandLogoPreviewIcon');
-    if (dataUrl) {
-      img.src = dataUrl;
+    const src = dataUrl || APP_CONFIG.DEFAULT_LOGO_PATH;
+    if (src) {
+      img.onerror = () => {
+        img.classList.add('d-none');
+        icon.classList.remove('d-none');
+      };
+      img.src = src;
       img.classList.remove('d-none');
       icon.classList.add('d-none');
     } else {
@@ -862,8 +867,13 @@ const App = {
     document.title = finalTitle;
     subEl.textContent = b.subtitle || 'Referral System v2.0';
 
-    if (b.logoDataUrl) {
-      logoImg.src = b.logoDataUrl;
+    const logoSrc = b.logoDataUrl || APP_CONFIG.DEFAULT_LOGO_PATH;
+    if (logoSrc) {
+      logoImg.onerror = () => {
+        logoImg.classList.add('d-none');
+        logoIcon.classList.remove('d-none');
+      };
+      logoImg.src = logoSrc;
       logoImg.classList.remove('d-none');
       logoIcon.classList.add('d-none');
     } else {
@@ -879,8 +889,12 @@ const App = {
     });
     document.querySelectorAll('.print-logo-img').forEach((img) => {
       const fallback = img.parentElement.querySelector('.print-logo-fallback');
-      if (b.logoDataUrl) {
-        img.src = b.logoDataUrl;
+      if (logoSrc) {
+        img.onerror = () => {
+          img.classList.add('d-none');
+          if (fallback) fallback.classList.remove('d-none');
+        };
+        img.src = logoSrc;
         img.classList.remove('d-none');
         if (fallback) fallback.classList.add('d-none');
       } else {
