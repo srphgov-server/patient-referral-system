@@ -301,10 +301,44 @@ h1, h2, h3, h4, h5, h6, .fw-bold {
   border-color: #cbd5e1 #cbd5e1 #ffffff;
 }
 
+#referralModal .modal-dialog {
+  max-height: calc(100dvh - 1.5rem);
+}
+
+#referralModal #referralForm {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#referralModal .modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+#referralModal .modal-header,
+#referralModal .modal-footer {
+  flex-shrink: 0;
+}
+
 #referralModal .form-control,
 #referralModal .form-select {
   padding: 0.55rem 0.85rem;
   font-size: 0.95rem;
+}
+
+@media (max-width: 767.98px) {
+  #referralModal .modal-dialog.modal-fullscreen-md-down {
+    max-height: 100dvh;
+    margin: 0;
+  }
+  #referralModal .modal-dialog.modal-fullscreen-md-down .modal-content {
+    height: 100dvh;
+    border-radius: 0;
+  }
 }
 
 .loading-overlay {
