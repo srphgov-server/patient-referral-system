@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="km">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +10,9 @@
   <!-- Google Fonts: Battambang (Khmer OS Battambang fallback) & Inter (English) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@400;500;600;700&family=Moul&display=swap"
+    rel="stylesheet" />
 
   <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -18,6 +21,7 @@
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body>
 
   <!-- Loading Overlay -->
@@ -30,7 +34,8 @@
 
   <div class="app-wrapper">
     <!-- Responsive Sidebar (Fixed on lg+, Offcanvas on <lg) -->
-    <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
+    <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appSidebar"
+      aria-labelledby="appSidebarLabel">
       <div class="sidebar-brand d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center gap-2 overflow-hidden">
           <span class="sidebar-brand-icon" id="sidebarBrandIcon">
@@ -38,11 +43,13 @@
             <img id="sidebarLogoImg" class="d-none" alt="Logo" />
           </span>
           <div class="text-truncate">
-            <div class="fw-bold text-white lh-sm text-truncate" id="appSidebarLabel" data-i18n="appShortTitle">ការបញ្ជូនជំងឺ</div>
+            <div class="fw-bold text-white lh-sm text-truncate" id="appSidebarLabel" data-i18n="appShortTitle">
+              ការបញ្ជូនជំងឺ</div>
             <small id="sidebarSubtitle" class="text-white-50" style="font-size: 0.72rem;">Referral System v2.0</small>
           </div>
         </div>
-        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Close"></button>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas"
+          data-bs-target="#appSidebar" aria-label="Close"></button>
       </div>
 
       <nav class="sidebar-nav">
@@ -78,14 +85,16 @@
 
         <hr class="border-secondary opacity-25 my-3" />
 
-        <button type="button" id="navSettingsBtn" class="sidebar-link" data-bs-toggle="modal" data-bs-target="#settingsModal">
+        <button type="button" id="navSettingsBtn" class="sidebar-link" data-bs-toggle="modal"
+          data-bs-target="#settingsModal">
           <i class="bi bi-table fs-5"></i>
           <span data-i18n="navSettings">ការកំណត់ Google Sheet</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="d-flex align-items-center justify-content-between gap-2 mb-2 pb-2 border-bottom border-secondary border-opacity-25">
+        <div
+          class="d-flex align-items-center justify-content-between gap-2 mb-2 pb-2 border-bottom border-secondary border-opacity-25">
           <div class="d-flex align-items-center gap-2 overflow-hidden">
             <i class="bi bi-person-circle fs-5 text-info flex-shrink-0"></i>
             <div class="text-truncate lh-sm">
@@ -109,23 +118,28 @@
       <!-- Topbar -->
       <header class="topbar d-flex align-items-center justify-content-between gap-2">
         <div class="d-flex align-items-center gap-2">
-          <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar">
+          <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#appSidebar" aria-controls="appSidebar">
             <i class="bi bi-list fs-5"></i>
           </button>
           <div>
             <h1 class="h6 fw-bold mb-0" id="topbarTitle" data-i18n="navDashboard">ផ្ទាំងគ្រប់គ្រង</h1>
-            <small class="text-muted d-none d-md-inline" data-i18n="appSubtitle">គ្រប់គ្រងទិន្នន័យបញ្ជូនអ្នកជំងឺចូល និងបញ្ជូនចេញ</small>
+            <small class="text-muted d-none d-md-inline" data-i18n="appSubtitle">គ្រប់គ្រងទិន្នន័យបញ្ជូនអ្នកជំងឺចូល
+              និងបញ្ជូនចេញ</small>
           </div>
         </div>
 
         <div class="d-flex align-items-center gap-2">
           <!-- Language Switcher -->
           <div class="btn-group btn-group-sm" role="group" aria-label="Language Switcher">
-            <button type="button" id="btnLangKm" class="btn btn-primary fw-semibold" onclick="App.setLanguage('km')">ខ្មែរ</button>
-            <button type="button" id="btnLangEn" class="btn btn-outline-primary fw-semibold" onclick="App.setLanguage('en')">EN</button>
+            <button type="button" id="btnLangKm" class="btn btn-primary fw-semibold"
+              onclick="App.setLanguage('km')">ខ្មែរ</button>
+            <button type="button" id="btnLangEn" class="btn btn-outline-primary fw-semibold"
+              onclick="App.setLanguage('en')">EN</button>
           </div>
 
-          <button type="button" id="btnTopbarAddNew" class="btn btn-primary btn-sm fw-semibold px-3 py-2" onclick="App.openAddModal()">
+          <button type="button" id="btnTopbarAddNew" class="btn btn-primary btn-sm fw-semibold px-3 py-2"
+            onclick="App.openAddModal()">
             <i class="bi bi-plus-lg me-1"></i>
             <span class="d-none d-sm-inline" data-i18n="btnAddNew">បញ្ចូលកំណត់ត្រាថ្មី</span>
           </button>
@@ -213,7 +227,8 @@
               <div class="card main-card h-100">
                 <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between align-items-center">
                   <h6 class="fw-bold mb-0" data-i18n="dashRecentReferrals">កំណត់ត្រាថ្មីៗបំផុត</h6>
-                  <button type="button" class="btn btn-sm btn-link text-decoration-none fw-semibold" onclick="App.switchView('referrals')">
+                  <button type="button" class="btn btn-sm btn-link text-decoration-none fw-semibold"
+                    onclick="App.switchView('referrals')">
                     <span data-i18n="dashViewAll">មើលទាំងអស់</span> <i class="bi bi-arrow-right"></i>
                   </button>
                 </div>
@@ -248,7 +263,8 @@
                 <div class="col-12 col-md-6 col-lg-3">
                   <div class="input-group">
                     <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
-                    <input type="text" id="searchInput" class="form-control" data-i18n-placeholder="searchPlaceholder" placeholder="ស្វែងរក..." />
+                    <input type="text" id="searchInput" class="form-control" data-i18n-placeholder="searchPlaceholder"
+                      placeholder="ស្វែងរក..." />
                   </div>
                 </div>
 
@@ -282,10 +298,14 @@
               <div class="d-flex justify-content-between align-items-center gap-2 mt-3 pt-3 border-top flex-wrap">
                 <div class="d-flex align-items-center gap-2 flex-wrap">
                   <div class="btn-group btn-group-sm" role="group" id="quickDateGroup" aria-label="Quick Date Filter">
-                    <button type="button" class="btn btn-outline-primary active" data-quick-date="all" data-i18n="quickDateAll">ទាំងអស់</button>
-                    <button type="button" class="btn btn-outline-primary" data-quick-date="today" data-i18n="quickDateToday">ថ្ងៃនេះ</button>
-                    <button type="button" class="btn btn-outline-primary" data-quick-date="month" data-i18n="quickDateMonth">ខែនេះ</button>
-                    <button type="button" class="btn btn-outline-primary" data-quick-date="year" data-i18n="quickDateYear">ឆ្នាំនេះ</button>
+                    <button type="button" class="btn btn-outline-primary active" data-quick-date="all"
+                      data-i18n="quickDateAll">ទាំងអស់</button>
+                    <button type="button" class="btn btn-outline-primary" data-quick-date="today"
+                      data-i18n="quickDateToday">ថ្ងៃនេះ</button>
+                    <button type="button" class="btn btn-outline-primary" data-quick-date="month"
+                      data-i18n="quickDateMonth">ខែនេះ</button>
+                    <button type="button" class="btn btn-outline-primary" data-quick-date="year"
+                      data-i18n="quickDateYear">ឆ្នាំនេះ</button>
                   </div>
 
                   <div class="input-group input-group-sm w-auto">
@@ -300,7 +320,8 @@
                 </div>
 
                 <div class="d-flex gap-2 flex-wrap">
-                  <button type="button" id="btnExportCsv" class="btn btn-outline-success btn-sm" onclick="App.exportToCSV()">
+                  <button type="button" id="btnExportCsv" class="btn btn-outline-success btn-sm"
+                    onclick="App.exportToCSV()">
                     <i class="bi bi-file-earmark-spreadsheet me-1"></i><span data-i18n="btnExportCsv">ទាញយក CSV</span>
                   </button>
                   <button type="button" class="btn btn-outline-primary btn-sm" onclick="App.loadRecords()">
@@ -361,37 +382,45 @@
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <div>
               <h5 class="fw-bold mb-1" data-i18n="listMgmtTitle">គ្រប់គ្រងបញ្ជីទិន្នន័យមូលដ្ឋាន (List Management)</h5>
-              <p class="text-muted small mb-0" data-i18n="listMgmtSubtitle">បន្ថែម កែប្រែ ឬលុបបញ្ជីស្រុកប្រតិបត្តិ មណ្ឌលសុខភាព ផ្នែក និងរោគវិនិច្ឆ័យ</p>
+              <p class="text-muted small mb-0" data-i18n="listMgmtSubtitle">បន្ថែម កែប្រែ ឬលុបបញ្ជីស្រុកប្រតិបត្តិ
+                មណ្ឌលសុខភាព ផ្នែក និងរោគវិនិច្ឆ័យ</p>
             </div>
             <button type="button" class="btn btn-outline-danger btn-sm" onclick="ListManager.resetToDefaults()">
-              <i class="bi bi-arrow-counterclockwise me-1"></i><span data-i18n="btnResetDefaults">កំណត់ឡើងវិញតាមលំនាំដើម</span>
+              <i class="bi bi-arrow-counterclockwise me-1"></i><span
+                data-i18n="btnResetDefaults">កំណត់ឡើងវិញតាមលំនាំដើម</span>
             </button>
           </div>
 
           <!-- Nav Tabs -->
           <ul class="nav nav-tabs mb-3" id="listMgmtTabs" role="tablist">
             <li class="nav-item" role="presentation">
-              <button class="nav-link active fw-semibold" id="tab-od-btn" data-bs-toggle="tab" data-bs-target="#tab-od" type="button" role="tab">
-                <i class="bi bi-diagram-3 me-1"></i><span data-i18n="tabODFacilities">ស្រុកប្រតិបត្តិ & មណ្ឌលសុខភាព</span>
+              <button class="nav-link active fw-semibold" id="tab-od-btn" data-bs-toggle="tab" data-bs-target="#tab-od"
+                type="button" role="tab">
+                <i class="bi bi-diagram-3 me-1"></i><span data-i18n="tabODFacilities">ស្រុកប្រតិបត្តិ &
+                  មណ្ឌលសុខភាព</span>
               </button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link fw-semibold" id="tab-dept-btn" data-bs-toggle="tab" data-bs-target="#tab-dept" type="button" role="tab">
+              <button class="nav-link fw-semibold" id="tab-dept-btn" data-bs-toggle="tab" data-bs-target="#tab-dept"
+                type="button" role="tab">
                 <i class="bi bi-building me-1"></i><span data-i18n="tabDepartments">ផ្នែក (Departments)</span>
               </button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link fw-semibold" id="tab-doctor-btn" data-bs-toggle="tab" data-bs-target="#tab-doctor" type="button" role="tab">
+              <button class="nav-link fw-semibold" id="tab-doctor-btn" data-bs-toggle="tab" data-bs-target="#tab-doctor"
+                type="button" role="tab">
                 <i class="bi bi-person-badge me-1"></i><span data-i18n="tabDoctors">ឈ្មោះគ្រូពេទ្យ (Doctors)</span>
               </button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link fw-semibold" id="tab-other-hosp-btn" data-bs-toggle="tab" data-bs-target="#tab-other-hosp" type="button" role="tab">
+              <button class="nav-link fw-semibold" id="tab-other-hosp-btn" data-bs-toggle="tab"
+                data-bs-target="#tab-other-hosp" type="button" role="tab">
                 <i class="bi bi-hospital me-1"></i><span data-i18n="tabOtherHospitals">មន្ទីរពេទ្យខេត្តផ្សេង</span>
               </button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link fw-semibold" id="tab-dest-hosp-btn" data-bs-toggle="tab" data-bs-target="#tab-dest-hosp" type="button" role="tab">
+              <button class="nav-link fw-semibold" id="tab-dest-hosp-btn" data-bs-toggle="tab"
+                data-bs-target="#tab-dest-hosp" type="button" role="tab">
                 <i class="bi bi-geo-alt me-1"></i><span data-i18n="tabDestinationHospitals">មន្ទីរពេទ្យគោលដៅ</span>
               </button>
             </li>
@@ -417,8 +446,10 @@
                   <div class="card main-card h-100">
                     <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
                       <span class="fw-bold text-primary" id="selectedODTitle"></span>
-                      <button type="button" id="btnAddFacility" class="btn btn-primary btn-sm" onclick="ListManager.openAddModal('facility')">
-                        <i class="bi bi-plus-lg me-1"></i><span data-i18n="btnAddFacility">បន្ថែមមូលដ្ឋានសុខាភិបាល</span>
+                      <button type="button" id="btnAddFacility" class="btn btn-primary btn-sm"
+                        onclick="ListManager.openAddModal('facility')">
+                        <i class="bi bi-plus-lg me-1"></i><span
+                          data-i18n="btnAddFacility">បន្ថែមមូលដ្ឋានសុខាភិបាល</span>
                       </button>
                     </div>
                     <div class="card-body p-0">
@@ -469,11 +500,13 @@
             <!-- Tab 3: Doctors -->
             <div class="tab-pane fade" id="tab-doctor" role="tabpanel">
               <div class="card main-card">
-                <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+                <div
+                  class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
                   <span class="fw-bold" data-i18n="tabDoctors">ឈ្មោះគ្រូពេទ្យ (Doctors)</span>
                   <div class="d-flex align-items-center gap-2">
                     <select id="filterDoctorDept" class="form-select form-select-sm" style="min-width: 190px;"></select>
-                    <button type="button" class="btn btn-primary btn-sm text-nowrap" onclick="ListManager.openAddModal('doctor')">
+                    <button type="button" class="btn btn-primary btn-sm text-nowrap"
+                      onclick="ListManager.openAddModal('doctor')">
                       <i class="bi bi-plus-lg me-1"></i><span data-i18n="btnAddDoctor">បន្ថែមឈ្មោះគ្រូពេទ្យ</span>
                     </button>
                   </div>
@@ -501,8 +534,10 @@
               <div class="card main-card">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
                   <span class="fw-bold" data-i18n="tabOtherHospitals">មន្ទីរពេទ្យខេត្តផ្សេង</span>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="ListManager.openAddModal('otherHospital')">
-                    <i class="bi bi-plus-lg me-1"></i><span data-i18n="btnAddOtherHospital">បន្ថែមមន្ទីរពេទ្យខេត្ត</span>
+                  <button type="button" class="btn btn-primary btn-sm"
+                    onclick="ListManager.openAddModal('otherHospital')">
+                    <i class="bi bi-plus-lg me-1"></i><span
+                      data-i18n="btnAddOtherHospital">បន្ថែមមន្ទីរពេទ្យខេត្ត</span>
                   </button>
                 </div>
                 <div class="card-body p-0">
@@ -527,8 +562,10 @@
               <div class="card main-card">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
                   <span class="fw-bold" data-i18n="tabDestinationHospitals">មន្ទីរពេទ្យគោលដៅ</span>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="ListManager.openAddModal('destinationHospital')">
-                    <i class="bi bi-plus-lg me-1"></i><span data-i18n="btnAddDestinationHospital">បន្ថែមមន្ទីរពេទ្យគោលដៅ</span>
+                  <button type="button" class="btn btn-primary btn-sm"
+                    onclick="ListManager.openAddModal('destinationHospital')">
+                    <i class="bi bi-plus-lg me-1"></i><span
+                      data-i18n="btnAddDestinationHospital">បន្ថែមមន្ទីរពេទ្យគោលដៅ</span>
                   </button>
                 </div>
                 <div class="card-body p-0">
@@ -554,17 +591,20 @@
         <section id="view-users" class="app-view d-none">
           <div class="mb-3">
             <h5 class="fw-bold mb-1" data-i18n="usersMgmtTitle">គ្រប់គ្រងអ្នកប្រើប្រាស់ និងតួនាទី (Users & Roles)</h5>
-            <p class="text-muted small mb-0" data-i18n="usersMgmtSubtitle">បង្កើតគណនីអ្នកប្រើប្រាស់ កំណត់តួនាទី និងសិទ្ធិប្រើប្រាស់ប្រព័ន្ធ</p>
+            <p class="text-muted small mb-0" data-i18n="usersMgmtSubtitle">បង្កើតគណនីអ្នកប្រើប្រាស់ កំណត់តួនាទី
+              និងសិទ្ធិប្រើប្រាស់ប្រព័ន្ធ</p>
           </div>
 
           <ul class="nav nav-tabs mb-3" role="tablist">
             <li class="nav-item" role="presentation">
-              <button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#tab-users" type="button" role="tab">
+              <button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#tab-users" type="button"
+                role="tab">
                 <i class="bi bi-people me-1"></i><span data-i18n="tabUsers">អ្នកប្រើប្រាស់ (Users)</span>
               </button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tab-roles" type="button" role="tab">
+              <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tab-roles" type="button"
+                role="tab">
                 <i class="bi bi-shield-check me-1"></i><span data-i18n="tabRoles">តួនាទី និងសិទ្ធិ (Roles)</span>
               </button>
             </li>
@@ -577,7 +617,8 @@
                 <div class="card-header bg-white py-3">
                   <div class="row g-2 align-items-center">
                     <div class="col-12 col-md-4">
-                      <input type="text" id="searchUserInput" class="form-control form-control-sm" data-i18n-placeholder="searchPlaceholder" placeholder="ស្វែងរក..." />
+                      <input type="text" id="searchUserInput" class="form-control form-control-sm"
+                        data-i18n-placeholder="searchPlaceholder" placeholder="ស្វែងរក..." />
                     </div>
                     <div class="col-6 col-md-3">
                       <select id="filterUserRole" class="form-select form-select-sm"></select>
@@ -670,7 +711,8 @@
                 <span data-i18n="reportIncomingTitle">របាយការណ៍ការបញ្ជូនជំងឺចូល (Incoming Referral Report)</span>
                 <span id="rptInDeptTitle" class="text-primary fw-semibold"></span>
               </h5>
-              <p class="text-muted small mb-0" data-i18n="reportIncomingSubtitle">ស្ថិតិ និងបញ្ជីលម្អិតនៃការបញ្ជូនអ្នកជំងឺចូលពីស្រុកប្រតិបត្តិ និងមន្ទីរពេទ្យខេត្តផ្សេង</p>
+              <p class="text-muted small mb-0" data-i18n="reportIncomingSubtitle">ស្ថិតិ
+                និងបញ្ជីលម្អិតនៃការបញ្ជូនអ្នកជំងឺចូលពីស្រុកប្រតិបត្តិ និងមន្ទីរពេទ្យខេត្តផ្សេង</p>
             </div>
             <div class="d-flex gap-2 no-print">
               <button type="button" class="btn btn-outline-success btn-sm" onclick="ReportManager.exportIncomingCSV()">
@@ -698,10 +740,14 @@
               </div>
               <div class="d-flex align-items-center gap-2 mt-3 pt-2 border-top flex-wrap">
                 <div class="btn-group btn-group-sm" role="group" id="rptInQuickDate">
-                  <button type="button" class="btn btn-outline-primary active" data-quick-date="all" data-i18n="quickDateAll">ទាំងអស់</button>
-                  <button type="button" class="btn btn-outline-primary" data-quick-date="today" data-i18n="quickDateToday">ថ្ងៃនេះ</button>
-                  <button type="button" class="btn btn-outline-primary" data-quick-date="month" data-i18n="quickDateMonth">ខែនេះ</button>
-                  <button type="button" class="btn btn-outline-primary" data-quick-date="year" data-i18n="quickDateYear">ឆ្នាំនេះ</button>
+                  <button type="button" class="btn btn-outline-primary active" data-quick-date="all"
+                    data-i18n="quickDateAll">ទាំងអស់</button>
+                  <button type="button" class="btn btn-outline-primary" data-quick-date="today"
+                    data-i18n="quickDateToday">ថ្ងៃនេះ</button>
+                  <button type="button" class="btn btn-outline-primary" data-quick-date="month"
+                    data-i18n="quickDateMonth">ខែនេះ</button>
+                  <button type="button" class="btn btn-outline-primary" data-quick-date="year"
+                    data-i18n="quickDateYear">ឆ្នាំនេះ</button>
                 </div>
                 <div class="input-group input-group-sm w-auto">
                   <span class="input-group-text bg-light text-muted" data-i18n="filterDateFrom">ចាប់ពីថ្ងៃ</span>
@@ -720,7 +766,8 @@
             <div class="col-md-4">
               <div class="card stat-card h-100">
                 <div class="card-body d-flex align-items-center gap-3">
-                  <div class="stat-icon bg-info-subtle text-info-emphasis"><i class="bi bi-arrow-down-left-circle-fill"></i></div>
+                  <div class="stat-icon bg-info-subtle text-info-emphasis"><i
+                      class="bi bi-arrow-down-left-circle-fill"></i></div>
                   <div>
                     <div class="text-muted small" data-i18n="rptTotalIncoming">បញ្ជូនចូលសរុប</div>
                     <div class="fs-4 fw-bold" id="rptInStatTotal">0</div>
@@ -756,13 +803,17 @@
           <div class="row g-3 mb-4">
             <div class="col-md-6">
               <div class="card main-card h-100">
-                <div class="card-header bg-white border-0 pt-3 pb-0"><h6 class="fw-bold mb-0" data-i18n="dashODBreakdown">សង្ខេបតាមស្រុកប្រតិបត្តិ</h6></div>
+                <div class="card-header bg-white border-0 pt-3 pb-0">
+                  <h6 class="fw-bold mb-0" data-i18n="dashODBreakdown">សង្ខេបតាមស្រុកប្រតិបត្តិ</h6>
+                </div>
                 <div class="card-body" id="rptInODBreakdown"></div>
               </div>
             </div>
             <div class="col-md-6">
               <div class="card main-card h-100">
-                <div class="card-header bg-white border-0 pt-3 pb-0"><h6 class="fw-bold mb-0" data-i18n="rptByDepartment">សង្ខេបតាមផ្នែក</h6></div>
+                <div class="card-header bg-white border-0 pt-3 pb-0">
+                  <h6 class="fw-bold mb-0" data-i18n="rptByDepartment">សង្ខេបតាមផ្នែក</h6>
+                </div>
                 <div class="card-body" id="rptInDeptBreakdown"></div>
               </div>
             </div>
@@ -819,7 +870,8 @@
                 <span data-i18n="reportOutgoingTitle">របាយការណ៍ការបញ្ជូនជំងឺចេញ (Outgoing Referral Report)</span>
                 <span id="rptOutDeptTitle" class="text-primary fw-semibold"></span>
               </h5>
-              <p class="text-muted small mb-0" data-i18n="reportOutgoingSubtitle">ស្ថិតិ និងបញ្ជីលម្អិតនៃការបញ្ជូនអ្នកជំងឺចេញទៅមន្ទីរពេទ្យជាតិ និងគ្លីនិកឯកជន</p>
+              <p class="text-muted small mb-0" data-i18n="reportOutgoingSubtitle">ស្ថិតិ
+                និងបញ្ជីលម្អិតនៃការបញ្ជូនអ្នកជំងឺចេញទៅមន្ទីរពេទ្យជាតិ និងគ្លីនិកឯកជន</p>
             </div>
             <div class="d-flex gap-2 no-print">
               <button type="button" class="btn btn-outline-success btn-sm" onclick="ReportManager.exportOutgoingCSV()">
@@ -841,7 +893,8 @@
                 <div class="col-6 col-md-4">
                   <select id="rptOutFacType" class="form-select form-select-sm">
                     <option value="" data-i18n="optSelectOutgoingType">-- ជ្រើសរើសប្រភេទមូលដ្ឋាន --</option>
-                    <option value="national_hospital" data-i18n="optNationalHospital">មន្ទីរពេទ្យជាតិ (National Hospital)</option>
+                    <option value="national_hospital" data-i18n="optNationalHospital">មន្ទីរពេទ្យជាតិ (National
+                      Hospital)</option>
                     <option value="private_clinic" data-i18n="optPrivateClinic">គ្លីនិកឯកជន (Private Clinic)</option>
                   </select>
                 </div>
@@ -851,10 +904,14 @@
               </div>
               <div class="d-flex align-items-center gap-2 mt-3 pt-2 border-top flex-wrap">
                 <div class="btn-group btn-group-sm" role="group" id="rptOutQuickDate">
-                  <button type="button" class="btn btn-outline-primary active" data-quick-date="all" data-i18n="quickDateAll">ទាំងអស់</button>
-                  <button type="button" class="btn btn-outline-primary" data-quick-date="today" data-i18n="quickDateToday">ថ្ងៃនេះ</button>
-                  <button type="button" class="btn btn-outline-primary" data-quick-date="month" data-i18n="quickDateMonth">ខែនេះ</button>
-                  <button type="button" class="btn btn-outline-primary" data-quick-date="year" data-i18n="quickDateYear">ឆ្នាំនេះ</button>
+                  <button type="button" class="btn btn-outline-primary active" data-quick-date="all"
+                    data-i18n="quickDateAll">ទាំងអស់</button>
+                  <button type="button" class="btn btn-outline-primary" data-quick-date="today"
+                    data-i18n="quickDateToday">ថ្ងៃនេះ</button>
+                  <button type="button" class="btn btn-outline-primary" data-quick-date="month"
+                    data-i18n="quickDateMonth">ខែនេះ</button>
+                  <button type="button" class="btn btn-outline-primary" data-quick-date="year"
+                    data-i18n="quickDateYear">ឆ្នាំនេះ</button>
                 </div>
                 <div class="input-group input-group-sm w-auto">
                   <span class="input-group-text bg-light text-muted" data-i18n="filterDateFrom">ចាប់ពីថ្ងៃ</span>
@@ -873,7 +930,8 @@
             <div class="col-md-4">
               <div class="card stat-card h-100">
                 <div class="card-body d-flex align-items-center gap-3">
-                  <div class="stat-icon bg-warning-subtle text-warning-emphasis"><i class="bi bi-arrow-up-right-circle-fill"></i></div>
+                  <div class="stat-icon bg-warning-subtle text-warning-emphasis"><i
+                      class="bi bi-arrow-up-right-circle-fill"></i></div>
                   <div>
                     <div class="text-muted small" data-i18n="rptTotalOutgoing">បញ្ជូនចេញសរុប</div>
                     <div class="fs-4 fw-bold" id="rptOutStatTotal">0</div>
@@ -909,13 +967,17 @@
           <div class="row g-3 mb-4">
             <div class="col-md-6">
               <div class="card main-card h-100">
-                <div class="card-header bg-white border-0 pt-3 pb-0"><h6 class="fw-bold mb-0" data-i18n="rptByDestination">សង្ខេបតាមមន្ទីរពេទ្យគោលដៅ</h6></div>
+                <div class="card-header bg-white border-0 pt-3 pb-0">
+                  <h6 class="fw-bold mb-0" data-i18n="rptByDestination">សង្ខេបតាមមន្ទីរពេទ្យគោលដៅ</h6>
+                </div>
                 <div class="card-body" id="rptOutDestBreakdown"></div>
               </div>
             </div>
             <div class="col-md-6">
               <div class="card main-card h-100">
-                <div class="card-header bg-white border-0 pt-3 pb-0"><h6 class="fw-bold mb-0" data-i18n="rptByDepartment">សង្ខេបតាមផ្នែក</h6></div>
+                <div class="card-header bg-white border-0 pt-3 pb-0">
+                  <h6 class="fw-bold mb-0" data-i18n="rptByDepartment">សង្ខេបតាមផ្នែក</h6>
+                </div>
                 <div class="card-body" id="rptOutDeptBreakdown"></div>
               </div>
             </div>
@@ -956,7 +1018,8 @@
     <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable modal-fullscreen-md-down">
       <div class="modal-content border-0 shadow-lg">
         <div class="modal-header bg-primary text-white py-3 px-4">
-          <h5 class="modal-title fw-bold" id="referralModalTitle" data-i18n="modalAddTitle">បញ្ចូលព័ត៌មានបញ្ជូនអ្នកជំងឺ</h5>
+          <h5 class="modal-title fw-bold" id="referralModalTitle" data-i18n="modalAddTitle">បញ្ចូលព័ត៌មានបញ្ជូនអ្នកជំងឺ
+          </h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
 
@@ -1045,7 +1108,8 @@
                   <select class="form-select" id="facilityType">
                     <option value="" data-i18n="optSelectFacilityType">-- ជ្រើសរើសប្រភេទមូលដ្ឋាន --</option>
                     <option value="od" data-i18n="optOD">ស្រុកប្រតិបត្តិ (OD)</option>
-                    <option value="other_provincial" data-i18n="optOtherProvincial">បញ្ជូនមកពី មន្ទីរពេទ្យខេត្តផ្សេង</option>
+                    <option value="other_provincial" data-i18n="optOtherProvincial">បញ្ជូនមកពី មន្ទីរពេទ្យខេត្តផ្សេង
+                    </option>
                   </select>
                 </div>
               </div>
@@ -1061,7 +1125,8 @@
 
                 <div class="col-12 col-md-6">
                   <label for="healthCenter" class="form-label fw-medium">
-                    <span data-i18n="lblHealthCenter">ឈ្មោះមូលដ្ឋានសុខាភិបាលតាមស្រុកប្រតិបត្តិ (Independent List)</span><span class="required-star">*</span>
+                    <span data-i18n="lblHealthCenter">ឈ្មោះមូលដ្ឋានសុខាភិបាលតាមស្រុកប្រតិបត្តិ (Independent
+                      List)</span><span class="required-star">*</span>
                   </label>
                   <select class="form-select" id="healthCenter" disabled>
                     <option value="" data-i18n="optSelectHC">-- សូមជ្រើសរើសស្រុកប្រតិបត្តិជាមុន --</option>
@@ -1073,7 +1138,8 @@
               <div id="otherProvincialBlock" class="row g-3 g-md-4 mb-3 d-none">
                 <div class="col-12">
                   <label for="otherHospital" class="form-label fw-medium">
-                    <span data-i18n="lblOtherHospital">ឈ្មោះមន្ទីរពេទ្យខេត្តផ្សេង</span><span class="required-star">*</span>
+                    <span data-i18n="lblOtherHospital">ឈ្មោះមន្ទីរពេទ្យខេត្តផ្សេង</span><span
+                      class="required-star">*</span>
                   </label>
                   <select class="form-select" id="otherHospital"></select>
                 </div>
@@ -1085,25 +1151,29 @@
               <div class="row g-3 g-md-4 mb-3">
                 <div class="col-12 col-md-4">
                   <label for="referralOutDate" class="form-label fw-medium">
-                    <span data-i18n="lblReferralOutDate">កាលបរិច្ឆេទ បញ្ជូនចេញ</span><span class="required-star">*</span>
+                    <span data-i18n="lblReferralOutDate">កាលបរិច្ឆេទ បញ្ជូនចេញ</span><span
+                      class="required-star">*</span>
                   </label>
                   <input type="date" class="form-control" id="referralOutDate" />
                 </div>
 
                 <div class="col-12 col-md-4">
                   <label for="outgoingFacilityType" class="form-label fw-medium">
-                    <span data-i18n="lblOutgoingFacilityType">ប្រភេទមូលដ្ឋានគោលដៅ</span><span class="required-star">*</span>
+                    <span data-i18n="lblOutgoingFacilityType">ប្រភេទមូលដ្ឋានគោលដៅ</span><span
+                      class="required-star">*</span>
                   </label>
                   <select class="form-select" id="outgoingFacilityType">
                     <option value="" data-i18n="optSelectOutgoingType">-- ជ្រើសរើសប្រភេទមូលដ្ឋាន --</option>
-                    <option value="national_hospital" data-i18n="optNationalHospital">មន្ទីរពេទ្យជាតិ (National Hospital)</option>
+                    <option value="national_hospital" data-i18n="optNationalHospital">មន្ទីរពេទ្យជាតិ (National
+                      Hospital)</option>
                     <option value="private_clinic" data-i18n="optPrivateClinic">គ្លីនិកឯកជន (Private Clinic)</option>
                   </select>
                 </div>
 
                 <div class="col-12 col-md-4">
                   <label for="destinationHospital" class="form-label fw-medium">
-                    <span data-i18n="lblDestinationHospital">មន្ទីរពេទ្យគោលដៅ / កន្លែងបញ្ជូនទៅ</span><span class="required-star">*</span>
+                    <span data-i18n="lblDestinationHospital">មន្ទីរពេទ្យគោលដៅ / កន្លែងបញ្ជូនទៅ</span><span
+                      class="required-star">*</span>
                   </label>
                   <select class="form-select" id="destinationHospital"></select>
                 </div>
@@ -1113,7 +1183,8 @@
             <!-- Shared Clinical Fields -->
             <div class="row g-3 g-md-4">
               <div class="col-12 col-md-6">
-                <label for="referringDoctor" class="form-label fw-medium" data-i18n="lblReferringDoctor">ឈ្មោះគ្រូពេទ្យបញ្ជូន</label>
+                <label for="referringDoctor" class="form-label fw-medium"
+                  data-i18n="lblReferringDoctor">ឈ្មោះគ្រូពេទ្យបញ្ជូន</label>
                 <select class="form-select" id="referringDoctor" disabled>
                   <option value="" data-i18n="optSelectDeptFirst">-- សូមជ្រើសរើសផ្នែកជាមុន --</option>
                 </select>
@@ -1123,19 +1194,23 @@
                 <label for="diagnosis" class="form-label fw-medium">
                   <span data-i18n="lblDiagnosis">រោគវិនិច្ឆ័យ</span><span class="required-star">*</span>
                 </label>
-                <input type="text" class="form-control" id="diagnosis" data-i18n-placeholder="phDiagnosis" placeholder="សរសេរឈ្មោះរោគវិនិច្ឆ័យ..." required />
+                <input type="text" class="form-control" id="diagnosis" data-i18n-placeholder="phDiagnosis"
+                  placeholder="សរសេរឈ្មោះរោគវិនិច្ឆ័យ..." required />
               </div>
 
               <div class="col-12">
                 <label for="notes" class="form-label fw-medium" data-i18n="lblNotes">កំណត់សម្គាល់បន្ថែម</label>
-                <textarea class="form-control" id="notes" rows="2" data-i18n-placeholder="phNotes" placeholder="ព័ត៌មានបន្ថែម (បើមាន)..."></textarea>
+                <textarea class="form-control" id="notes" rows="2" data-i18n-placeholder="phNotes"
+                  placeholder="ព័ត៌មានបន្ថែម (បើមាន)..."></textarea>
               </div>
             </div>
           </div>
 
           <div class="modal-footer bg-light">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btnCancel">បោះបង់</button>
-            <button type="submit" class="btn btn-primary fw-semibold" id="btnSubmitForm" data-i18n="btnSave">រក្សាទុកទិន្នន័យ</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+              data-i18n="btnCancel">បោះបង់</button>
+            <button type="submit" class="btn btn-primary fw-semibold" id="btnSubmitForm"
+              data-i18n="btnSave">រក្សាទុកទិន្នន័យ</button>
           </div>
         </form>
       </div>
@@ -1172,7 +1247,8 @@
             </div>
           </div>
           <div class="modal-footer bg-light">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btnCancel">បោះបង់</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+              data-i18n="btnCancel">បោះបង់</button>
             <button type="submit" class="btn btn-primary fw-semibold" data-i18n="btnSave">រក្សាទុកទិន្នន័យ</button>
           </div>
         </form>
@@ -1201,36 +1277,44 @@
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header bg-dark text-white">
-          <h5 class="modal-title fw-bold"><i class="bi bi-gear me-2"></i><span data-i18n="modalSettingsTitle">ការកំណត់ប្រព័ន្ធ និង Google Sheet</span></h5>
+          <h5 class="modal-title fw-bold"><i class="bi bi-gear me-2"></i><span
+              data-i18n="modalSettingsTitle">ការកំណត់ប្រព័ន្ធ និង Google Sheet</span></h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-4">
           <!-- Section 1: System Title & Logo -->
           <div class="section-header">
-            <i class="bi bi-brush me-2"></i><span data-i18n="sectionBranding">កំណត់ចំណងជើង និងរូបសញ្ញាប្រព័ន្ធ (Title & Logo)</span>
+            <i class="bi bi-brush me-2"></i><span data-i18n="sectionBranding">កំណត់ចំណងជើង និងរូបសញ្ញាប្រព័ន្ធ (Title &
+              Logo)</span>
           </div>
           <div class="row g-3 mb-4">
             <div class="col-md-6">
-              <label for="brandTitleKm" class="form-label fw-medium" data-i18n="lblBrandTitleKm">ចំណងជើងប្រព័ន្ធ (ខ្មែរ)</label>
+              <label for="brandTitleKm" class="form-label fw-medium" data-i18n="lblBrandTitleKm">ចំណងជើងប្រព័ន្ធ
+                (ខ្មែរ)</label>
               <input type="text" class="form-control" id="brandTitleKm" placeholder="ការបញ្ជូនជំងឺ" />
             </div>
             <div class="col-md-6">
-              <label for="brandTitleEn" class="form-label fw-medium" data-i18n="lblBrandTitleEn">ចំណងជើងប្រព័ន្ធ (អង់គ្លេស)</label>
+              <label for="brandTitleEn" class="form-label fw-medium" data-i18n="lblBrandTitleEn">ចំណងជើងប្រព័ន្ធ
+                (អង់គ្លេស)</label>
               <input type="text" class="form-control" id="brandTitleEn" placeholder="Patient Referral" />
             </div>
             <div class="col-md-6">
-              <label for="brandSubtitle" class="form-label fw-medium" data-i18n="lblBrandSubtitle">ចំណងជើងរង (Subtitle)</label>
+              <label for="brandSubtitle" class="form-label fw-medium" data-i18n="lblBrandSubtitle">ចំណងជើងរង
+                (Subtitle)</label>
               <input type="text" class="form-control" id="brandSubtitle" placeholder="Referral System v2.0" />
             </div>
             <div class="col-md-6">
               <label for="brandLogoFile" class="form-label fw-medium" data-i18n="lblBrandLogo">រូបសញ្ញា (Logo)</label>
               <div class="d-flex align-items-center gap-2">
-                <span class="sidebar-brand-icon flex-shrink-0" id="brandLogoPreviewBox" style="width: 38px; height: 38px;">
+                <span class="sidebar-brand-icon flex-shrink-0" id="brandLogoPreviewBox"
+                  style="width: 38px; height: 38px;">
                   <i id="brandLogoPreviewIcon" class="bi bi-hospital fs-6"></i>
-                  <img id="brandLogoPreviewImg" class="d-none" alt="Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" />
+                  <img id="brandLogoPreviewImg" class="d-none" alt="Preview"
+                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" />
                 </span>
                 <input type="file" class="form-control form-control-sm" id="brandLogoFile" accept="image/*" />
-                <button type="button" id="btnResetLogo" class="btn btn-outline-secondary btn-sm text-nowrap" data-i18n="btnRemoveLogo">ប្រើរូបសញ្ញាដើម</button>
+                <button type="button" id="btnResetLogo" class="btn btn-outline-secondary btn-sm text-nowrap"
+                  data-i18n="btnRemoveLogo">ប្រើរូបសញ្ញាដើម</button>
               </div>
             </div>
           </div>
@@ -1240,8 +1324,10 @@
             <i class="bi bi-table me-2"></i><span data-i18n="sectionGoogleSheet">ការភ្ជាប់ Google Sheet</span>
           </div>
           <div class="mb-3">
-            <label for="scriptUrlInput" class="form-label fw-semibold" data-i18n="lblScriptUrl">Google Apps Script Web App URL</label>
-            <input type="url" class="form-control" id="scriptUrlInput" data-i18n-placeholder="phScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+            <label for="scriptUrlInput" class="form-label fw-semibold" data-i18n="lblScriptUrl">Google Apps Script Web
+              App URL</label>
+            <input type="url" class="form-control" id="scriptUrlInput" data-i18n-placeholder="phScriptUrl"
+              placeholder="https://script.google.com/macros/s/.../exec" />
             <div class="form-text mt-2" data-i18n="settingsHelp">
               ប្រសិនបើទុកទទេ ប្រព័ន្ធនឹងរក្សាទុកទិន្នន័យបណ្តោះអាសន្នក្នុង Browser (LocalStorage)។
             </div>
@@ -1253,8 +1339,10 @@
             <i class="bi bi-trash me-1"></i><span data-i18n="btnClearDemo">លុបទិន្នន័យសាកល្បង</span>
           </button>
           <div class="d-flex gap-2">
-            <button type="button" class="btn btn-outline-primary" onclick="App.testConnection()" data-i18n="btnTestConn">សាកល្បងការភ្ជាប់</button>
-            <button type="button" class="btn btn-primary" onclick="App.saveSettings()" data-i18n="btnSaveSettings">រក្សាទុកការកំណត់</button>
+            <button type="button" class="btn btn-outline-primary" onclick="App.testConnection()"
+              data-i18n="btnTestConn">សាកល្បងការភ្ជាប់</button>
+            <button type="button" class="btn btn-primary" onclick="App.saveSettings()"
+              data-i18n="btnSaveSettings">រក្សាទុកការកំណត់</button>
           </div>
         </div>
       </div>
@@ -1262,7 +1350,8 @@
   </div>
 
   <!-- Login Modal -->
-  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static"
+    data-bs-keyboard="false">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 shadow-lg">
         <div class="modal-header bg-primary text-white py-3">
@@ -1275,7 +1364,8 @@
           <div class="modal-body p-4">
             <div id="loginErrorAlert" class="alert alert-danger d-none" role="alert"></div>
             <div class="mb-3">
-              <label for="loginUsername" class="form-label fw-medium" data-i18n="lblUsername">ឈ្មោះគណនី (Username)</label>
+              <label for="loginUsername" class="form-label fw-medium" data-i18n="lblUsername">ឈ្មោះគណនី
+                (Username)</label>
               <input type="text" class="form-control" id="loginUsername" required autocomplete="username" />
             </div>
             <div class="mb-0">
@@ -1302,23 +1392,28 @@
         <form id="userForm" novalidate>
           <div class="modal-body p-4">
             <div class="mb-3">
-              <label for="userFullName" class="form-label fw-medium"><span data-i18n="lblFullName">ឈ្មោះពេញ</span><span class="required-star">*</span></label>
+              <label for="userFullName" class="form-label fw-medium"><span data-i18n="lblFullName">ឈ្មោះពេញ</span><span
+                  class="required-star">*</span></label>
               <input type="text" class="form-control" id="userFullName" required />
             </div>
             <div class="row g-3 mb-3">
               <div class="col-md-6">
-                <label for="userUsername" class="form-label fw-medium"><span data-i18n="lblUsername">ឈ្មោះគណនី</span><span class="required-star">*</span></label>
+                <label for="userUsername" class="form-label fw-medium"><span
+                    data-i18n="lblUsername">ឈ្មោះគណនី</span><span class="required-star">*</span></label>
                 <input type="text" class="form-control" id="userUsername" required />
               </div>
               <div class="col-md-6">
-                <label for="userPassword" class="form-label fw-medium"><span data-i18n="lblPassword">ពាក្យសម្ងាត់</span></label>
+                <label for="userPassword" class="form-label fw-medium"><span
+                    data-i18n="lblPassword">ពាក្យសម្ងាត់</span></label>
                 <input type="password" class="form-control" id="userPassword" />
-                <div class="form-text d-none" id="userPasswordHint" data-i18n="lblPasswordHintEdit">ទុកទទេប្រសិនបើមិនចង់ប្តូរពាក្យសម្ងាត់</div>
+                <div class="form-text d-none" id="userPasswordHint" data-i18n="lblPasswordHintEdit">
+                  ទុកទទេប្រសិនបើមិនចង់ប្តូរពាក្យសម្ងាត់</div>
               </div>
             </div>
             <div class="row g-3">
               <div class="col-md-6">
-                <label for="userRole" class="form-label fw-medium"><span data-i18n="lblRole">តួនាទី</span><span class="required-star">*</span></label>
+                <label for="userRole" class="form-label fw-medium"><span data-i18n="lblRole">តួនាទី</span><span
+                    class="required-star">*</span></label>
                 <select class="form-select" id="userRole" required></select>
               </div>
               <div class="col-md-6">
@@ -1335,7 +1430,8 @@
             </div>
           </div>
           <div class="modal-footer bg-light">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btnCancel">បោះបង់</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+              data-i18n="btnCancel">បោះបង់</button>
             <button type="submit" class="btn btn-primary fw-semibold" data-i18n="btnSave">រក្សាទុកទិន្នន័យ</button>
           </div>
         </form>
@@ -1354,11 +1450,13 @@
         <form id="roleForm" novalidate>
           <div class="modal-body p-4">
             <div class="mb-3">
-              <label for="roleNameKm" class="form-label fw-medium"><span data-i18n="lblNameKm">ឈ្មោះជាភាសាខ្មែរ</span><span class="required-star">*</span></label>
+              <label for="roleNameKm" class="form-label fw-medium"><span
+                  data-i18n="lblNameKm">ឈ្មោះជាភាសាខ្មែរ</span><span class="required-star">*</span></label>
               <input type="text" class="form-control" id="roleNameKm" required />
             </div>
             <div class="mb-3">
-              <label for="roleNameEn" class="form-label fw-medium"><span data-i18n="lblNameEn">ឈ្មោះជាភាសាអង់គ្លេស</span><span class="required-star">*</span></label>
+              <label for="roleNameEn" class="form-label fw-medium"><span
+                  data-i18n="lblNameEn">ឈ្មោះជាភាសាអង់គ្លេស</span><span class="required-star">*</span></label>
               <input type="text" class="form-control" id="roleNameEn" required />
             </div>
             <div class="mb-0">
@@ -1367,7 +1465,8 @@
             </div>
           </div>
           <div class="modal-footer bg-light">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btnCancel">បោះបង់</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+              data-i18n="btnCancel">បោះបង់</button>
             <button type="submit" class="btn btn-primary fw-semibold" data-i18n="btnSave">រក្សាទុកទិន្នន័យ</button>
           </div>
         </form>
@@ -1377,10 +1476,12 @@
 
   <!-- Toast Notification -->
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="appToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div id="appToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive"
+      aria-atomic="true">
       <div class="d-flex">
         <div class="toast-body fw-medium" id="appToastBody">Saved!</div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+          aria-label="Close"></button>
       </div>
     </div>
   </div>
@@ -1398,4 +1499,5 @@
   <script src="js/reports.js"></script>
   <script src="js/app.js"></script>
 </body>
+
 </html>
