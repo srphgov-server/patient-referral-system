@@ -446,7 +446,16 @@ h1, h2, h3, h4, h5, h6, .fw-bold {
   margin-bottom: 1rem;
 }
 
+@page {
+  size: A4 landscape;
+  margin: 10mm 12mm;
+}
+
 @media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
   .print-report-header {
     display: block !important;
   }
@@ -454,6 +463,7 @@ h1, h2, h3, h4, h5, h6, .fw-bold {
   #view-report-outgoing h5 {
     font-family: 'Khmer OS Muol Light', 'Moul', 'Khmer OS Battambang', 'Battambang', serif;
     font-weight: 400;
+    font-size: 1rem;
   }
   .app-sidebar,
   .topbar,
@@ -462,16 +472,56 @@ h1, h2, h3, h4, h5, h6, .fw-bold {
   }
   body {
     background-color: #ffffff !important;
+    font-size: 0.85rem;
+  }
+  .app-wrapper {
+    display: block !important;
   }
   .app-main,
   main.container-fluid {
     padding: 0 !important;
     margin: 0 !important;
     width: 100% !important;
+    max-width: 100% !important;
   }
   .main-card,
   .stat-card {
     box-shadow: none !important;
     border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .row {
+    --bs-gutter-x: 0.75rem;
+    --bs-gutter-y: 0.75rem;
+  }
+  .stat-card .card-body {
+    padding: 0.65rem 0.85rem !important;
+  }
+  .table-responsive {
+    overflow: visible !important;
+  }
+  #view-report-incoming .table,
+  #view-report-outgoing .table {
+    width: 100% !important;
+    font-size: 0.76rem !important;
+    table-layout: auto;
+  }
+  #view-report-incoming .table thead,
+  #view-report-outgoing .table thead {
+    display: table-header-group;
+  }
+  #view-report-incoming .table tr,
+  #view-report-outgoing .table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  #view-report-incoming .table th,
+  #view-report-incoming .table td,
+  #view-report-outgoing .table th,
+  #view-report-outgoing .table td {
+    padding: 0.35rem 0.4rem !important;
+    white-space: normal !important;
+    word-break: break-word;
   }
 }
