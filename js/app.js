@@ -685,7 +685,9 @@ const App = {
         ? I18nManager.t('optNationalHospital')
         : rec.outgoingFacilityType === 'private_clinic'
           ? I18nManager.t('optPrivateClinic')
-          : '-';
+          : rec.outgoingFacilityType === 'other'
+            ? I18nManager.t('optOutgoingOther')
+            : '-';
 
     const extraOutgoingRow =
       rec.referralType === 'outgoing'

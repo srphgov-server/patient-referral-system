@@ -151,6 +151,7 @@ const ReportManager = {
   getOutgoingTypeLabel(val) {
     if (val === 'national_hospital') return I18nManager.t('optNationalHospital');
     if (val === 'private_clinic') return I18nManager.t('optPrivateClinic');
+    if (val === 'other') return I18nManager.t('optOutgoingOther');
     return '-';
   },
 
