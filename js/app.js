@@ -347,13 +347,13 @@ const App = {
     if (pageRows.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="13" class="text-center py-5 text-muted">
+          <td colspan="14" class="text-center py-5 text-muted">
             <i class="bi bi-inbox fs-2 d-block mb-2"></i>
             ${I18nManager.t('noRecords')}
           </td>
         </tr>`;
     } else {
-      tbody.innerHTML = pageRows.map((rec) => UI.renderRecordRow(rec, false)).join('');
+      tbody.innerHTML = pageRows.map((rec, idx) => UI.renderRecordRow(rec, false, startIdx + idx + 1)).join('');
     }
 
     this.renderPagination(total, totalPages, startIdx, pageRows.length);
@@ -723,15 +723,16 @@ const App = {
     }
 
     const headers = [
-      'ID', 'Patient Name', 'Gender', 'Age', 'Department', 'Referral Type',
+      'No', 'ID', 'Patient Name', 'Gender', 'Age', 'Department', 'Referral Type',
       'Source', 'Health Facility', 'Other Provincial Hospital', 'Date In', 'Date Out',
       'Diagnosis', 'Referring Doctor', 'Notes'
     ];
 
-    const dataRows = rows.map((r) => {
+    const dataRows = rows.map((r, idx) => {
       const dateIn = r.referralInDate || '';
       const dateOut = r.referralType === 'feedback' ? (r.dischargeDate || '') : (r.referralOutDate || '');
       return [
+        idx + 1,
         r.id,
         r.patientName,
         r.gender === 'male' ? I18nManager.t('optMale') : I18nManager.t('optFemale'),

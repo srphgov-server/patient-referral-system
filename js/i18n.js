@@ -49,6 +49,7 @@ const I18N = {
     perPageText: 'ជួរ/ទំព័រ',
 
     // Table headers
+    thNo: 'ល.រ',
     thId: 'លេខកូដ',
     thPatient: 'អ្នកជំងឺ',
     thGenderAge: 'ភេទ / អាយុ',
@@ -287,6 +288,7 @@ const I18N = {
     perPageText: 'rows/page',
 
     // Table headers
+    thNo: 'No',
     thId: 'ID',
     thPatient: 'Patient Name',
     thGenderAge: 'Gender / Age',

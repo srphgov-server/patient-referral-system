@@ -65,7 +65,7 @@ const UI = {
     return `${inHtml}<div class="small"><span class="text-muted">${I18nManager.t('outDateShort')}:</span> ${this.escapeHtml(rec.referralOutDate)}</div>`;
   },
 
-  renderRecordRow(rec, compact = false) {
+  renderRecordRow(rec, compact = false, rowNumber = null) {
     const genderText = rec.gender === 'male' ? I18nManager.t('optMale') : I18nManager.t('optFemale');
     const canEdit = typeof AuthManager === 'undefined' || AuthManager.hasPermission('referrals:edit');
     const canDelete = typeof AuthManager === 'undefined' || AuthManager.hasPermission('referrals:delete');
@@ -96,9 +96,13 @@ const UI = {
     const dateIn = rec.referralInDate || '-';
     const dateOut = rec.referralType === 'feedback' ? (rec.dischargeDate || '-') : (rec.referralOutDate || '-');
 
+    const noCell = rowNumber !== null ? `<td class="ps-3 text-muted fw-semibold">${rowNumber}</td>` : '';
+    const idClass = rowNumber !== null ? 'fw-semibold text-primary' : 'ps-3 fw-semibold text-primary';
+
     return `
       <tr>
-        <td class="ps-3 fw-semibold text-primary">${this.escapeHtml(rec.id)}</td>
+        ${noCell}
+        <td class="${idClass}">${this.escapeHtml(rec.id)}</td>
         <td class="fw-semibold">${this.escapeHtml(rec.patientName)}</td>
         <td>${this.escapeHtml(genderText)} / ${this.escapeHtml(String(rec.age))}</td>
         <td>${this.escapeHtml(DataStore.getDepartmentLabel(rec.department))}</td>
