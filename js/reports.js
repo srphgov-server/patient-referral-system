@@ -109,14 +109,15 @@ const ReportManager = {
     // Table
     const tbody = document.getElementById('rptInTableBody');
     if (rows.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="11" class="text-center py-4 text-muted">${I18nManager.t('noRecords')}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="12" class="text-center py-4 text-muted">${I18nManager.t('noRecords')}</td></tr>`;
     } else {
       tbody.innerHTML = rows
-        .map((rec) => {
+        .map((rec, idx) => {
           const genderText = rec.gender === 'male' ? I18nManager.t('optMale') : I18nManager.t('optFemale');
           return `
             <tr>
-              <td class="ps-3 fw-semibold text-primary">${UI.escapeHtml(rec.id)}</td>
+              <td class="ps-3 text-muted fw-semibold">${idx + 1}</td>
+              <td class="fw-semibold text-primary">${UI.escapeHtml(rec.id)}</td>
               <td class="fw-semibold">${UI.escapeHtml(rec.patientName)}</td>
               <td>${UI.escapeHtml(genderText)} / ${UI.escapeHtml(String(rec.age))}</td>
               <td>${UI.escapeHtml(DataStore.getDepartmentLabel(rec.department))}</td>
@@ -195,14 +196,15 @@ const ReportManager = {
     // Table
     const tbody = document.getElementById('rptOutTableBody');
     if (rows.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="10" class="text-center py-4 text-muted">${I18nManager.t('noRecords')}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="11" class="text-center py-4 text-muted">${I18nManager.t('noRecords')}</td></tr>`;
     } else {
       tbody.innerHTML = rows
-        .map((rec) => {
+        .map((rec, idx) => {
           const genderText = rec.gender === 'male' ? I18nManager.t('optMale') : I18nManager.t('optFemale');
           return `
             <tr>
-              <td class="ps-3 fw-semibold text-primary">${UI.escapeHtml(rec.id)}</td>
+              <td class="ps-3 text-muted fw-semibold">${idx + 1}</td>
+              <td class="fw-semibold text-primary">${UI.escapeHtml(rec.id)}</td>
               <td class="fw-semibold">${UI.escapeHtml(rec.patientName)}</td>
               <td>${UI.escapeHtml(genderText)} / ${UI.escapeHtml(String(rec.age))}</td>
               <td>${UI.escapeHtml(DataStore.getDepartmentLabel(rec.department))}</td>
@@ -258,11 +260,12 @@ const ReportManager = {
     }
 
     const headers = [
-      'ID', 'Patient Name', 'Gender', 'Age', 'Department',
+      'No', 'ID', 'Patient Name', 'Gender', 'Age', 'Department',
       'Source (OD / Other)', 'Health Facility', 'Other Provincial Hospital',
       'Date In', 'Date Out', 'Diagnosis', 'Referring Doctor'
     ];
-    const dataRows = rows.map((r) => [
+    const dataRows = rows.map((r, idx) => [
+      idx + 1,
       r.id,
       r.patientName,
       r.gender === 'male' ? I18nManager.t('optMale') : I18nManager.t('optFemale'),
@@ -291,11 +294,12 @@ const ReportManager = {
     }
 
     const headers = [
-      'ID', 'Patient Name', 'Gender', 'Age', 'Department',
+      'No', 'ID', 'Patient Name', 'Gender', 'Age', 'Department',
       'Destination Facility Type', 'Destination Hospital',
       'Date In', 'Date Out', 'Diagnosis', 'Referring Doctor'
     ];
-    const dataRows = rows.map((r) => [
+    const dataRows = rows.map((r, idx) => [
+      idx + 1,
       r.id,
       r.patientName,
       r.gender === 'male' ? I18nManager.t('optMale') : I18nManager.t('optFemale'),
