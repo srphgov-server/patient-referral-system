@@ -239,6 +239,7 @@ const I18N = {
     rptTotalOutgoing: 'បញ្ជូនចេញសរុប',
     rptToNational: 'ទៅមន្ទីរពេទ្យជាតិ',
     rptToPrivate: 'ទៅគ្លីនិកឯកជន',
+    rptToOther: 'ទៅកន្លែងផ្សេងៗ (Other)',
     rptByDestination: 'សង្ខេបតាមមន្ទីរពេទ្យគោលដៅ',
     filterAllDestHospitals: 'គ្រប់មន្ទីរពេទ្យគោលដៅ'
   },
@@ -479,6 +480,7 @@ const I18N = {
     rptTotalOutgoing: 'Total Outgoing',
     rptToNational: 'To National Hospitals',
     rptToPrivate: 'To Private Clinics',
+    rptToOther: 'To Other',
     rptByDestination: 'Breakdown by Destination Hospital',
     filterAllDestHospitals: 'All Destination Hospitals'
   }

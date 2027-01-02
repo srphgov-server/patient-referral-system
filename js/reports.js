@@ -164,10 +164,12 @@ const ReportManager = {
     const rows = this.getFilteredOutgoing();
     const natCount = rows.filter((r) => r.outgoingFacilityType === 'national_hospital').length;
     const privCount = rows.filter((r) => r.outgoingFacilityType === 'private_clinic').length;
+    const otherCount = rows.filter((r) => r.outgoingFacilityType === 'other').length;
 
     document.getElementById('rptOutStatTotal').textContent = rows.length;
     document.getElementById('rptOutStatNational').textContent = natCount;
     document.getElementById('rptOutStatPrivate').textContent = privCount;
+    document.getElementById('rptOutStatOther').textContent = otherCount;
 
     // Breakdown by Destination Hospital
     const destBreakdownEl = document.getElementById('rptOutDestBreakdown');
